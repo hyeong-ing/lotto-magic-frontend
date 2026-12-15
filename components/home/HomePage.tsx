@@ -4,6 +4,7 @@ import { useRef, useState, type KeyboardEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 
+import { UsageGuide, HomeHelp } from './HomeHelp';
 import BrandHeader from '@/components/common/BrandHeader';
 import PageLink, { transitionToPage } from '@/components/common/PageLink';
 import { fortuneOptionsQuery, type ThemeId } from '@/lib/api/fortuneApi';
@@ -66,16 +67,7 @@ export default function HomePage() {
                         행운 도감 <span aria-hidden="true">›</span>
                     </PageLink>
                 </div>
-                <section className={styles.guide} aria-labelledby="guide-title">
-                    <h2 id="guide-title">이용 방법</h2>
-                    <p>
-                        로또 번호 주문진을 만들어주는 사이트입니다.<br />
-                        원하는 요소 3가지를 넣어주시면<br />
-                        쿵짝쿵짝~ 쨔잔! 하고 만들어드립니다.<br />
-                        무료 배포라 로딩이 느리니 이해부탁드려요.
-                    </p>
-                    <p>각 테마에는 특별한 전설의 마법진이 숨어있어요.<br />다양한 행운 메시지와 뱃지를 모아보세요!</p>
-                </section>
+                <UsageGuide />
 
                 <section className={styles.picker} aria-label="행운 요소 고르기">
                     <p className={styles.count} role="status" aria-atomic="true">선택한 요소 {count} / 3</p>
@@ -125,7 +117,7 @@ export default function HomePage() {
                     )}
                 </button>
 
-                <footer className={styles.footer}>오류제보_<br />e-mail : oddcoding64@gmail.com</footer>
+                <HomeHelp />
             </div>
         </main>
     );

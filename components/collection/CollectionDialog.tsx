@@ -17,6 +17,7 @@ export default function CollectionDialog({ children, onClose }: Props) {
         const opener = document.activeElement;
         const originalOverflow = document.body.style.overflow;
         dialog?.showModal();
+        dialog?.querySelector<HTMLElement>('h2[tabindex="-1"]')?.focus({ preventScroll: true });
         document.body.style.overflow = 'hidden';
         return () => {
             dialog?.close();
@@ -42,9 +43,9 @@ export default function CollectionDialog({ children, onClose }: Props) {
             aria-labelledby="collection-dialog-title"
             onKeyDown={event => {
                 if (event.key !== 'Tab') return;
-                const buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>('button:enabled');
-                const first = buttons[0];
-                const last = buttons[buttons.length - 1];
+                const controls = event.currentTarget.querySelectorAll<HTMLElement>('button:enabled, a[href]');
+                const first = controls[0];
+                const last = controls[controls.length - 1];
                 if (event.shiftKey && document.activeElement === first) {
                     event.preventDefault();
                     last?.focus();

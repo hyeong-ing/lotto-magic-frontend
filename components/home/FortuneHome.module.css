@@ -54,13 +54,13 @@
     display: grid;
     align-content: center;
     gap: 5px;
-    padding: 36px 13px 10px;
+    padding: 36px 5px 5px;
     background: url('/figma/home/cat-outline.svg') center / 100% 100% no-repeat;
     color: #51437a;
     text-align: center;
     font-family: var(--font-dahyeon);
-    font-size: clamp(.95rem, 3.9vw, 1.32rem);
-    line-height: 1.12;
+    font-size: clamp(1rem, 4.4vw, 1.125rem);
+    line-height: 1.3;
     word-break: keep-all;
 }
 
@@ -273,12 +273,66 @@
 }
 .create:disabled .createArt::after { opacity: 0; }
 
+.slides {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+    align-items: center;
+}
+.copy { display: grid; align-items: center; overflow: hidden; text-wrap: balance; }
+.copy p { grid-area: 1 / 1; white-space: pre-line;}
+.copy p[aria-hidden="true"] { visibility: hidden; }
+.guide button, .contact, .help button {
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: #594887;
+    border-radius: 10px;
+}
+.slides button { font: 30px/1 system-ui; min-height: 44px; }
+.dots { display: flex; justify-content: center; }
+.dots button { display: grid; place-items: center; width: 28px; height: 26px; }
+.dots button::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #aaa1bf;
+    transition: transform 180ms, background-color 180ms;
+}
+.dots button[aria-current]::before { background: #63479c; transform: scale(1.4); }
 .footer {
     margin-top: auto;
     padding-top: 14px;
-    color: #6c6667;
-    font-size: .8125rem;
-    line-height: 1.3;
+    font-family: var(--font-dahyeon);
+    font-size: 17px;
+    text-align: center;
+}
+.contact { padding: 0 16px; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.help { text-align: left; word-break: keep-all; line-height: 1.4; }
+.help h2 { margin: 0 20px 12px 0; font-size: 23px; font-weight: 500; color: #514681; }
+.help p { margin: 10px 0; }
+.contact, .help p, .help a { font-size: 20px; }
+.help[data-panel="contact"] h2 { font-size: 25px; }
+.help h2:focus { outline: none; }
+.footer dialog > button { border-radius: 0; }
+.footer dialog > button:hover { background: transparent; color: #7041ad; }
+.help strong { color: #a32d38; font-weight: 500; }
+.help > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-top: 18px; }
+.help button, .help a { min-height: 44px; padding: 8px; }
+.help button:last-child { padding-inline: 16px; }
+.help a, .help button:last-child {
+    display: grid;
+    place-items: center;
+    min-width: 68px;
+    border-radius: 11px;
+    text-decoration: none;
+    color: white;
+    background: #584789;
+}
+.help a { margin-top: 18px; }
+@media (hover: hover) and (pointer: fine) {
+    .guide button:hover, .contact:hover, .help button:first-child:hover { background: #e9e3f3; }
+    .help a:hover, .help button:last-child:hover { background: #473575; }
 }
 
 @keyframes swap-grid {
