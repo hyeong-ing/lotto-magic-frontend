@@ -1,6 +1,5 @@
 .page {
     min-height: 100dvh;
-    background: #efefef;
     color: #37323b;
     padding: 15px 16px max(32px, env(safe-area-inset-bottom));
 }
@@ -21,7 +20,7 @@
     padding: 15px 18px 16px;
     border-radius: 18px;
     border: 1.5px solid var(--accent);
-    background: color-mix(in srgb, var(--accent) 7%, #efefef);
+    background: color-mix(in srgb, var(--accent) 7%, #fffdfa);
     color: var(--ink);
     overflow-wrap: anywhere;
     word-break: keep-all;
@@ -40,7 +39,7 @@
 .sheet[data-grade="BASIC"] .card { border-radius: 12px; border-width: 1px; }
 .sheet:is([data-grade="COMMON"], [data-grade="ADVANCED"]) .card { border-radius: 14px; }
 .sheet:is([data-special="true"], [data-grade="HEROIC"]) .card { border-width: 2px; }
-.sheet[data-grade="HIDDEN"] .card { border-radius: 10px; }
+.sheet[data-grade="HIDDEN"] .card { border-radius: 12px 5px 13px 7px; }
 .symbol { object-fit: contain; }
 .corners { position: absolute; pointer-events: none; inset: 0; }
 .corners i {
@@ -97,7 +96,6 @@
     .circle { animation: circle-float 3.4s ease-in-out infinite; }
     .heart { animation: heart-light var(--cycle) ease-in-out infinite; }
     .halo { animation: line-light var(--cycle) calc(var(--cycle) / -4) ease-in-out infinite; }
-    .sheet[data-grade="HIDDEN"] .halo { animation-name: surge; }
     .dust { animation: shower 3.6s ease-in infinite; }
     .glints { display: inline; fill: var(--accent); pointer-events: none; }
     .glint { animation: fall 4s ease-in infinite; }
@@ -118,11 +116,6 @@
     0%, 100% { opacity: calc(.36 * var(--glow)); }
     50% { opacity: calc(.9 * var(--glow)); }
 }
-@keyframes surge {
-    0%, 41%, 100% { opacity: .2; }
-    23%, 78% { opacity: var(--glow); }
-    64% { opacity: .42; }
-}
 @keyframes shower {
     0% { opacity: 0; transform: translate(9px, -32px); }
     25%, 65% { opacity: .95; }
@@ -141,4 +134,60 @@
 
 @media (prefers-reduced-motion: reduce) {
     .mainLinks a, .tools :is(a, button) { transition-property: background-color; transform: none !important; }
+}
+
+.sheet[data-grade="LEGENDARY"] .card {
+    background: linear-gradient(125deg, #fffdf6, #fff3d5 52%, #fffdf7);
+    box-shadow: inset 0 0 0 4px #fffbef, inset 0 0 0 5px #dbbc725e, 0 6px 24px #b68e2817;
+}
+.sheet[data-grade="LEGENDARY"] .score::after {
+    content: '✦';
+    position: absolute;
+    margin: -26px 0 0 32px;
+    font-size: 14px;
+    color: #c99529;
+}
+.sheet[data-grade="HIDDEN"] .card {
+    background: linear-gradient(140deg, #292334, #21192d 65%, #342644);
+    border-color: #9174af;
+    clip-path: polygon(0 0, 23% 0, 24% 5%, 24% 0, 100% 0, 100% 40%, 98% 42%, 100% 42%, 100% 100%, 71% 100%, 70% 96%, 70% 100%, 0 100%);
+}
+.sheet[data-grade="HIDDEN"] .message { color: #faf5ff; }
+.sheet[data-grade="HIDDEN"] .tools :is(a,button) { color: #dccaf6; }
+.sheet[data-grade="HIDDEN"] .tools :is(a,button):hover { background: #352947; }
+.sheet[data-grade="HIDDEN"] .registration[data-failed="true"] { color: #ffb4c0; }
+.sheet[data-grade="HIDDEN"] header { filter: brightness(1.7) saturate(.65); }
+.strike { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+    .twinkle, .grain { animation: shimmer 3.7s ease-in-out infinite; }
+    .wave { animation: tide 5.6s ease-in-out infinite alternate; }
+    .fog { transform-box: fill-box; transform-origin: center; animation: inward 5s ease-in infinite; }
+    .constellation { animation: sky 5.6s ease-in-out infinite; }
+    .constellation[data-sky="orion"] { animation-delay: -2.8s; }
+    .sheet[inert] .strike { animation-play-state: paused; }
+    .strike { animation: strike 17s linear infinite; }
+    .sheet[data-grade="LEGENDARY"] .grain { animation: blessing 7s linear infinite; }
+    .sheet[data-grade="LEGENDARY"] .score::after { animation: shimmer 2.8s ease-in-out infinite; }
+    .sheet[data-grade="SUPREME"] .symbol { animation: polish 5s ease-in-out infinite; }
+    .sheet[data-grade="SUPREME"] .grain { animation: rise 4.8s ease-out infinite; }
+}
+@keyframes shimmer { 0%,100% { opacity: .32; } 50% { opacity: 1; } }
+@keyframes polish { 0%,44%,68%,100% { filter: brightness(1); } 54% { filter: brightness(1.4) drop-shadow(0 0 3px #eebc70); } }
+@keyframes tide { from { transform: translateY(-12px); opacity: .4; } to { transform: translateY(16px); opacity: .88; } }
+@keyframes inward { from { opacity: 0; transform: scale(1.1); } 45% { opacity: .7; } to { opacity: 0; transform: scale(.25); } }
+@keyframes sky { 0%,46.429%,100% { opacity: 0; } 7.143%,39.286% { opacity: 1; } }
+@keyframes strike {
+    0%,3.8%,100% { opacity: 0; }
+    .35% { opacity: 1; }
+    1.1% { opacity: .88; }
+}
+@keyframes blessing {
+    from { transform: translate(5px,-55px); opacity: 0; }
+    30%,65% { opacity: 1; }
+    to { transform: translate(-6px,65px); opacity: 0; }
+}
+@keyframes rise {
+    from { transform: translate(0,60px); opacity: 0; }
+    30%,60% { opacity: 1; }
+    to { transform: translate(var(--spread),-60px); opacity: 0; }
 }

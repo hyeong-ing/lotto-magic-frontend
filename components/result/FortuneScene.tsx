@@ -1,7 +1,7 @@
 import type { CSSProperties, Ref } from 'react';
 
 import type { FortuneResult } from '@/lib/api/fortuneApi';
-import { artPath, ballCenters } from './resultArt';
+import { artPath, ballCenters, palettes, motif, bolts, breach } from './resultArt';
 import FortuneCircle from './FortuneCircle';
 import styles from './FortuneResultView.module.css';
 
@@ -16,13 +16,108 @@ const dustBounds: Record<string, number[]> = {
     legendary: [9.2, 9.2, 332.52, 289.45],
 };
 
-const lightning = [
-    { name: 'echo', x: 143, y: 47, w: 121.54, h: 194.43 },
-    { name: 'upper', x: 230.3, y: 42.4, w: 98.8, h: 81.37 },
-    { name: 'middle', x: 192.53, y: 107.67, w: 114.09, h: 64.97 },
-    { name: 'main', x: 111.4, y: 31.2, w: 143.33, h: 246.32 },
-    { name: 'splinter', x: 139.6, y: 132.3, w: 36.13, h: 47.22 },
+const points = [[54, 91], [280, 54], [101, 44], [311, 136], [38, 157], [246, 94], [118, 200], [233, 201]];
+
+// J2000 positions projected east-left; Cassiopeia rotated 20° to show the W.
+const sky = [
+    { name: 'cassiopeia', lines: 'M21 54L52 68 75 56 98 79 118 52',
+        stars: [[21,54,2], [52,68,2.4], [75,56,3], [98,79,3.2], [118,52,3]] },
+    { name: 'orion', lines: 'M257 25L295 30 286 64 281 68 275 71 257 25M275 71L267 110 308 103 286 64',
+        stars: [[257,25,3.6], [295,30,2.9], [275,71,2.1], [281,68,2.3], [286,64,1.9], [267,110,2.6], [308,103,3.8]] },
 ];
+
+function Constellations() {
+    return sky.map(({ name, lines, stars }, i) => (
+        <g key={name} data-sky={name} className={styles.constellation} opacity={i ? 0 : 1}>
+            <path d={lines} fill="none" stroke="#8654ba" strokeWidth=".9" opacity=".54" />
+            {stars.map(([x,y,r]) => <g key={x} transform={`translate(${x} ${y})`}>
+                <circle r={r * 3.5} fill="url(#spark)" />
+                <path d={motif('space', 0)} fill="#8150ba" opacity={.46 + r * .14} transform={`scale(${r / 4})`} />
+                <circle fill="#fff3fc" r={r * .37} />
+            </g>)}
+        </g>
+    ));
+}
+
+// Each group shares its side-strike time but varies the origin, angle and reach.
+const storms = [
+    { delay: 1, strikes: [[0, 179, 4, 1, .94], [1, 19, 29, .62, .58], [2, 324, 0, .45, .35]] },
+    { delay: 6.4, strikes: [[3, 156, 0, .93, 1], [4, 86, 7, .56, .36], [5, 283, 38, .76, .71]] },
+    { delay: 13, strikes: [[5, 199, 6, 1, .9], [2, 102, 12, .48, .48], [3, 315, 32, .72, .69]] },
+];
+
+function Storm() {
+    return <g data-storm="" strokeLinejoin="round">
+        {storms.map(({ delay, strikes }) => strikes.map(([index, x, y, width, height], i) => {
+            const d = bolts[index];
+            return <g key={x} transform={`translate(${x} ${y}) scale(${width} ${height})`}
+                className={styles.strike} style={{ animationDelay: delay + (i ? .7 : 0) + 's' }}>
+                <path d={d} fill="none" stroke="#c1abe2" strokeWidth="8" opacity=".26" filter="url(#fortune-halo)" />
+                <path d={d} fill="#100c17" stroke="#c1abe2" strokeWidth=".85" />
+            </g>;
+        }))}
+    </g>;
+}
+
+function Atmosphere({ grade, badgeId }: FortuneResult) {
+    const { accent, light, intensity } = palettes[grade];
+    const theme = badgeId?.slice(7) ?? '';
+    const hidden = grade === 'HIDDEN';
+    const gold = grade === 'LEGENDARY';
+    const ruby = grade === 'SUPREME';
+    const hero = grade === 'HEROIC';
+    const green = grade === 'ADVANCED';
+    const tint = theme === 'love' ? '#dd8694' : gold || ruby ? '#d39a34' : accent;
+    return <g aria-hidden="true">
+        <defs>
+            <radialGradient id="aura">
+                <stop stopColor={light} stopOpacity={intensity * 1.8} />
+                <stop offset=".54" stopColor={accent} stopOpacity={intensity * .63} />
+                <stop offset="1" stopColor={accent} stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id="spark">
+                <stop stopColor="#fffdf2" />
+                <stop offset=".22" stopColor={green ? '#fbff9b' : light} stopOpacity=".8" />
+                <stop offset="1" stopColor={green ? '#b9e746' : light} stopOpacity="0" />
+            </radialGradient>
+            {hidden && <>
+                <radialGradient id="shadow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="186">
+                    <stop offset=".54" stopColor="#414141" />
+                    <stop offset="1" stopColor="white" />
+                </radialGradient>
+                <mask id="aura-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="354" height="337">
+                    <rect width="354" height="337" fill="white" />
+                    <path d={breach} transform="translate(177 256.06) scale(1 .32)" fill="url(#shadow)" />
+                </mask>
+            </>}
+        </defs>
+        <g mask={hidden ? 'url(#aura-cut)' : undefined} opacity={hidden ? .87 : 1}>
+            <ellipse fill="url(#aura)" opacity={hidden ? .74 : 1} cx="177" cy={hidden ? 202 : 173} rx="177" ry="167" />
+            <ellipse fill="url(#aura)" cx="177" cy="249" rx="177" ry="86" />
+            {hidden && <ellipse className={styles.fog} fill="url(#aura)" cx="177" cy="218" rx="168" ry="125" opacity=".72" />}
+        </g>
+        {grade === 'RARE' && [0, 1].map(i => <g key={i} transform={i ? 'translate(354 48) scale(-1 1)' : undefined}>
+            <path className={styles.wave} fill="url(#spark)" opacity=".78" d="M0 167Q77 83 177 136T354 98Q268 209 167 160T0 167" />
+        </g>)}
+        {hero && <Constellations />}
+        {hidden && <Storm />}
+        {(green || gold || grade === 'COMMON') && points.slice(0, gold ? 8 : 4).map(([x,y], i) =>
+            <g key={x} transform={`translate(${x} ${y}) rotate(${i * 47})`}>
+                <g className={styles.twinkle} style={{ animationDelay: -i * .7 + 's' }}>
+                    <circle r="12" fill="url(#spark)" />
+                    <path d={motif(green ? 'nature' : theme, green ? 1 : i)} fill={tint} stroke={tint}
+                        strokeWidth=".85" opacity=".8" transform={gold ? undefined : 'scale(.78)'} />
+                </g>
+            </g>)}
+        {Array.from({ length: hidden ? 0 : gold || ruby ? 24 : green ? 12 : hero ? 3 : 6 }, (_, i) =>
+            <g key={i} transform={`translate(${24 + (i * 83) % 306} ${36 + (i * 47) % 225})`}>
+                <g className={styles.grain} style={{ animationDelay: -i * .83 + 's', '--spread': (i % 2 ? 1 : -1) * (10 + i % 25) + 'px' } as CSSProperties}>
+                    {green && <circle r="9" fill="url(#spark)" />}
+                    <circle r={i % 3 * .45 + 1} fill={green ? '#faff90' : ruby || gold ? '#dfad4f' : accent} opacity=".85" />
+                </g>
+            </g>)}
+    </g>;
+}
 
 // Each glint falls at a different time, behind the numbered balls.
 const glints = [
@@ -35,7 +130,7 @@ const glints = [
     { x: 175, y: 170, drift: 8, delay: -3.6 },
     { x: 318, y: 201, drift: 12, delay: -1.8 },
 ];
-const glintCounts = { BASIC: 2, COMMON: 3, ADVANCED: 4, RARE: 5, HEROIC: 6, SUPREME: 7, LEGENDARY: 8, HIDDEN: 2 };
+const glintCounts = { BASIC: 2, COMMON: 3, ADVANCED: 4, RARE: 5, HEROIC: 3, SUPREME: 7, LEGENDARY: 8, HIDDEN: 0 };
 
 export default function FortuneScene({ result, sceneRef }: { result: FortuneResult; sceneRef: Ref<SVGSVGElement> }) {
     const artwork = result.grade.toLowerCase();
@@ -44,9 +139,12 @@ export default function FortuneScene({ result, sceneRef }: { result: FortuneResu
     return (
         <svg ref={sceneRef} className={styles.scene} viewBox="0 0 354 337" role="img"
              aria-label={'생성된 로또 번호 ' + result.numbers.join(', ')} xmlns="http://www.w3.org/2000/svg">
+            <Atmosphere {...result} />
             <FortuneCircle grade={result.grade} />
-            {dust && <image className={styles.dust} href={artPath(artwork + '-dust')}
-                            x={dust[0]} y={dust[1]} width={dust[2]} height={dust[3]} />}
+            {dust && <g opacity={result.grade === 'HEROIC' ? .36 : 1}>
+                <image className={styles.dust} href={artPath(artwork + '-dust')}
+                       x={dust[0]} y={dust[1]} width={dust[2]} height={dust[3]} />
+            </g>}
             <g className={styles.glints} display="none" aria-hidden="true">
                 {glints.slice(0, glintCounts[result.grade]).map(({ x, y, drift, delay }) => (
                     <g key={x} transform={`translate(${x} ${y})`}>
@@ -57,10 +155,6 @@ export default function FortuneScene({ result, sceneRef }: { result: FortuneResu
                     </g>
                 ))}
             </g>
-            {result.grade === 'HIDDEN' && <g data-lightning="">
-                {lightning.map(part => <image key={part.name} href={artPath('strike-' + part.name)}
-                    x={part.x} y={part.y} width={part.w} height={part.h} />)}
-            </g>}
             {result.numbers.map((number, index) => {
                 const [x, y] = ballCenters[index];
                 const colour = ballColours[Math.floor((number - 1) / 10)];

@@ -3,38 +3,34 @@ import { createPortal } from 'react-dom';
 import { useLayoutEffect, useRef, type RefObject } from 'react';
 import type { FortuneResult } from '@/lib/api/fortuneApi';
 import type { FortuneMessage } from '@/lib/fortuneMessages';
-import { symbolPath } from './resultArt';
+import { bolts, motif, symbolPath } from './resultArt';
+import { BrokenSeal } from './FortuneCircle';
 import { playReveal } from './revealMotion';
 import styles from './SpecialReveal.module.css';
 
-const themes = {
-    'legend-space': ['star', 'planet', 'star'],
-    'legend-luck': ['clover', 'star'],
-    'legend-animal': ['paw', 'leaf'],
-    'legend-love': ['heart', 'petal'],
-    'legend-daily': ['sun', 'star'],
-    'legend-nature': ['petal', 'leaf', 'maple', 'snow'],
-};
 const twelve = Array.from({ length: 12 }, (_, i) => i);
 const star = 'M0 -16 Q1 -1 10 0 Q1 1 0 16 Q-1 1 -10 0 Q-1 -1 0 -16';
-const spiral = 'M-76 170 C-115 116 127 143 118 83 S-150 64 -141 4 S137 -18 126 -75 S-56 -111 -35 -179';
-
-function Seal() {
+function Seal({ hidden }: { hidden: boolean }) {
     return <>
         <defs>
+            <radialGradient id="pulse">
+                <stop stopColor="#fff1d1" stopOpacity=".7" />
+                <stop offset=".54" stopColor="#f2d4a1" stopOpacity=".3" />
+                <stop offset="1" stopColor="#ce4259" stopOpacity="0" />
+            </radialGradient>
             <linearGradient id="foil" x2=".7" y2="1">
-                <stop stopColor="currentColor" /><stop offset=".35" stopColor="#fffce8" />
-                <stop offset=".6" stopColor="currentColor" /><stop offset=".87" stopColor="#fff6d4" />
+                <stop stopColor="currentColor" /><stop offset=".35" stopColor={hidden ? '#e8eeff' : '#fffce8'} />
+                <stop offset=".6" stopColor="currentColor" /><stop offset=".87" stopColor={hidden ? '#e8eeff' : '#fff6d4'} />
                 <stop offset="1" stopColor="currentColor" />
             </linearGradient>
             <g id="rune" strokeWidth="1.2">
                 <path d="M-36 -135 Q0 -157 36 -135 L0 -99Z M-30 -134 Q0 -150 30 -134 L0 -108Z" />
                 <path d="M0 -183 L8 -157 0 -145 -8 -157Z M-5 -152 L-19 -159 M5 -152 L19 -159" />
                 <path d={star} transform="translate(0,-130) scale(.58)" fill="currentColor" />
-                <circle cy="-158" r="2.8" fill="#fff9cb" />
+                <circle cy="-158" r="2.8" fill={hidden ? '#e8eeff' : '#fff9cb'} />
             </g>
         </defs>
-        <g data-seal="" fill="none" stroke="url(#foil)">
+        <g id="reveal-seal" data-seal="" fill="none" stroke="url(#foil)">
             <g data-rim="">
                 <circle r="165" strokeWidth="2" pathLength="1" data-line="" />
                 <circle r="151" pathLength="1" data-line="" />
@@ -121,50 +117,35 @@ function Crown() {
 }
 
 function Ornaments({ badge }: { badge: NonNullable<FortuneResult['badgeId']> }) {
-    const marks = themes[badge];
-    return <g data-ornaments="" fill="currentColor">
-        <defs>
-            <path id="heart" d="M0 10C-24 -6 -6 -15 0 -6C6 -15 24 -6 0 10" fill="#ff91a7" />
-            <path id="petal" d="M-9 8Q-12 -5 0 -10L3 -6L8 -9Q13 6 -9 8" fill="#ffc2c7" />
-            <path id="leaf" d="M-9 9Q-14 -7 11 -10Q10 6 -7 9L4 -3Z" fill="#acf390" />
-            <path id="maple" d="M0 -13 4 -4 9 -8 7 0 12 1 3 6 0 12 -1 6 -12 1 -7 0 -9 -8 -4 -4Z" fill="#ff824c" />
-            <path id="snow" d="M0 -11V11M-10 -5 10 5M10 -5 -10 5M-4 -9 0 -6 4 -9M-4 9 0 6 4 9" stroke="#dbfcff" strokeWidth="2" fill="none" />
-            <g id="paw"><ellipse cy="4" rx="7" ry="5" /><circle cx="-8" cy="-3" r="3" /><circle cy="-8" r="3" /><circle cx="8" cy="-3" r="3" /></g>
-            <g id="clover" fill="#c4ffa1">{[0,90,180,270].map(a => <path key={a} transform={'rotate('+a+')'} d="M0 0Q-11 -11 0 -10Q11 -11 0 0" />)}</g>
-            <g id="planet" transform="rotate(-30)"><circle r="7" /><ellipse rx="14" ry="3" fill="none" stroke="#f2e0ff" strokeWidth="2" /></g>
-            <g id="sun"><circle r="6" /><circle r="10" fill="none" stroke="currentColor" strokeWidth="4" strokeDasharray="2 3.24" /></g>
-        </defs>
-        {badge === 'legend-space' && <g transform="rotate(-25)" stroke="#efdbff" fill="none">
-            <ellipse rx="234" ry="51" /><ellipse rx="250" ry="55" strokeDasharray="1 7" strokeWidth="3" />
+    const theme = badge.slice('legend-'.length);
+    const glints = ['#fff0c8', '#f9d994', '#ffefb2'];
+    const tones = theme === 'nature' ? ['#ffcccf', '#d9eda3', '#ffb072', '#e2faff']
+        : theme === 'love' ? ['#ffd5db', '#ffa0b5'] : glints;
+    return <g data-ornaments="">
+        {theme === 'space' && <g transform="rotate(-28)" fill="#fff3f8">
+            {Array.from({ length: 52 }, (_, i) => (
+                <circle key={i} cx={Math.cos(i * .79) * (175 + i % 9 * 8)}
+                    cy={Math.sin(i * .79) * (36 + i % 5 * 5)} r={.45 + i % 4 * .28} />
+            ))}
         </g>}
-        {badge === 'legend-love' && <path d={spiral} fill="none" stroke="#ff92b6" strokeWidth="4" />}
-        {twelve.map(i => <g key={i} transform={'rotate(' + (i * 30 + 15) + ')'}>
-            <use data-mote="" href={'#' + marks[i % marks.length]} y={i % 2 ? -167 : -192} />
-        </g>)}
+        {twelve.map(i => {
+            const angle = (i * 30 + 15) * Math.PI / 180;
+            const radius = i % 2 ? 176 : 199;
+            return <g key={i} transform={`translate(${Math.cos(angle) * radius} ${Math.sin(angle) * radius})`}>
+                <path data-mote="" stroke={tones[i % tones.length]} strokeWidth=".8" fill={tones[i % tones.length]} d={motif(theme, i)} />
+            </g>;
+        })}
     </g>;
 }
 
-function Collapse() {
-    return <>
-        <g fill="none" stroke="#d5aaff" data-fracture="">
-            {twelve.slice(0, 7).map(i => <g key={i} transform={'rotate(' + (i * 51 + 9) + ') scale(' + (i % 2 ? -1 : 1) + ' 1)'}>
-                <path data-crack="" pathLength="1" d="M-12 -72 -30 -118 -19 -114 -35 -174 5 -214 -2 -231 32 -316 17 -306 42 -490 M-33 -172 -72 -197 -65 -206 -86 -237" />
+function BlackLightning() {
+    return <svg className={styles.bolt} viewBox="-180 0 360 260" preserveAspectRatio="none">
+        {['', 'translate(-156 21) scale(.72 .77)', 'translate(125 -36) scale(.52 .71)'].map((transform, i) =>
+            <g key={i} transform={transform} data-bolt={i === 0 ? 'main' : 'side'}>
+                <path d={bolts[i]} stroke="#a58ddb" strokeWidth="9" opacity=".26" />
+                <path d={bolts[i]} fill="#100c17" stroke="#c1abe2" strokeWidth=".85" strokeLinejoin="bevel" />
             </g>)}
-        </g>
-        <g data-spirals="" fill="none" stroke="url(#foil)">
-            {[0, 75, 171, 247].map(angle => <path key={angle} transform={'rotate(' + angle + ')'}
-                d="M-260 -128C-90 -305 241 -70 78 60S-88 -54 0 -40" pathLength="1" strokeDasharray=".42 .02 .08 .48" strokeWidth="2" />)}
-        </g>
-        <g data-well="" transform="rotate(-18)">
-            <circle r="71" fill="#030107" stroke="#f5dbff" strokeWidth="2" />
-            <circle r="77" fill="none" stroke="#b66aff" strokeWidth="9" opacity=".55" />
-            <g data-disk="" fill="none" stroke="url(#foil)">
-                <path d="M-208 7Q-124 11 -99 -16C-57 -119 60 -119 99 -16Q118 9 208 7C154 28 -154 28 -208 7Z" strokeWidth="3" />
-                <path d="M-235 6C-65 45 134 20 235 6Q145 50 0 32T-235 6" fill="#9a55f6" opacity=".7" />
-                <ellipse cy="10" rx="182" ry="5" strokeWidth="3" /><ellipse cy="12" rx="205" ry="31" strokeDasharray="125 43 11 31" />
-            </g>
-        </g>
-    </>;
+    </svg>;
 }
 
 type Props = {
@@ -192,23 +173,23 @@ export default function SpecialReveal({ result, message, sheet, onFinish }: Prop
             <div data-rays="" className={styles.rays} />
             <svg className={styles.sky} viewBox="-200 -200 400 400">
                 <defs><path id="star" d={star} /></defs>
-                <g data-stars="" fill="#fffbe0">
+                <g data-stars="" fill={hidden ? '#d8defe' : '#fffbe0'} opacity={hidden ? .28 : 1}>
                     {twelve.map(i => <g transform={'rotate(' + i * 30 + ')'} key={i}>
                         <use data-spark="" href="#star" y={-179 - (i * 71 % 165)} />
                         <circle data-speck="" cx="33" cy={-135 - (i * 47 % 220)} r="2.4" />
                     </g>)}
                 </g>
-                <Seal />
-                <circle data-wave="" r="117" fill="none" stroke="#fff5c9" strokeWidth="2" />
+                {hidden ? <g data-whole=""><Seal hidden /></g> : <Seal hidden={false} />}
+                {supreme && <circle data-wave="" r="117" fill="url(#pulse)" />}
                 {badgeId && <Ornaments badge={badgeId} />}
-                {hidden && <Collapse />}
+                {hidden && <BrokenSeal reveal />}
             </svg>
             <div data-core="" className={styles.core} />
+            {hidden && <BlackLightning />}
             {badgeId && <div data-column="" className={styles.column} />}
             <div data-caption="" className={styles.caption}>
                 <strong>{hidden ? 'ERROR' : supreme ? '최고 행운 · 100점' : '전설 · 100점'}</strong>
-                {message.title && <span>{message.title}</span>}
-                {hidden && <small>{message.text}</small>}
+                {!hidden && message.title && <span>{message.title}</span>}
             </div>
         </div>
         {!hidden && <div data-prize="" className={styles.prize}>

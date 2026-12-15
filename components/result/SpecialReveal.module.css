@@ -1,8 +1,8 @@
 .stage {
     --size: min(105vw, 72dvh, 610px);
     --night: #21170e;
-    --light: #ffda76;
-    --aura: #a76520;
+    --light: #ebc87b;
+    --aura: #91662e;
     position: fixed;
     inset: 0;
     z-index: 100;
@@ -15,16 +15,21 @@
 }
 .stage[data-reveal="SUPREME"] {
     --night: #210b20;
-    --light: #ff88b3;
-    --aura: #cf104f;
+    --light: #ce4259;
+    --aura: #9c2142;
 }
 .stage[data-reveal="HIDDEN"] {
-    --night: #10182f;
-    --light: #7ddaff;
-    --aura: #356bae;
+    --night: #292334;
+    --light: #c6ccf3;
+    --aura: #534b73;
 }
-.stage[data-badge="legend-animal"] { --aura: #607f38; }
-.stage[data-badge="legend-love"] { --aura: #b74d4a; }
+.stage[data-reveal="HIDDEN"] .core {
+    background: radial-gradient(closest-side, #f5f4ff, #aa87ee94 13%, transparent 55%);
+}
+.stage[data-reveal="HIDDEN"] .rays {
+    background: repeating-conic-gradient(from 12deg at 50% 45%, transparent 0deg 14deg, #dce4ff16 18deg, transparent 23deg);
+}
+.stage[data-badge="legend-love"] { --aura: #965851; }
 .stage[data-badge="legend-space"] { --night: #180f2b; }
 .backdrop, .dust, .rays {
     position: absolute;
@@ -48,19 +53,27 @@
     overflow: visible;
 }
 .sky { color: var(--light); }
-.sky [data-seal], .sky [data-well] { filter: drop-shadow(0 0 3px currentColor); }
+.sky [data-seal] { filter: drop-shadow(0 0 3px currentColor); }
 .core {
     background: radial-gradient(closest-side, white 1%, #fff8ca 5%, var(--light) 12%, transparent 62%);
     mix-blend-mode: screen;
 }
 .column {
-    width: calc(var(--size) * .59);
-    height: 105%;
-    margin: -52.5dvh 0 0 calc(var(--size) * -.295);
-    background: linear-gradient(90deg, transparent, #ffd47155 9%, #ffe39bba 10%, #ffe57842 11%, #ffffe3 50%, #ffe57842 89%, #ffe39bba 90%, #ffd47155 91%, transparent);
-    mask-image: linear-gradient(transparent, black 23% 74%, transparent);
-    transform-origin: 50% 72%;
+    width: var(--size);
+    height: 85dvh;
+    top: 0;
+    margin-top: 0;
+    background: radial-gradient(ellipse 50% 95% at 50% 0%, #fff0c8ba, #ffdc8161 48%, transparent);
+    transform-origin: top center;
 }
+.bolt {
+    position: absolute;
+    inset: 0 0 auto;
+    width: min(100%, 610px);
+    height: 45%;
+    margin-inline: auto;
+}
+.bolt path:first-child { filter: blur(4px); }
 .prize {
     width: calc(var(--size) * .55);
     height: calc(var(--size) * .55);
@@ -108,11 +121,10 @@
     text-shadow: 0 2px 6px var(--night), 0 0 14px var(--light);
     background: radial-gradient(ellipse closest-side, #190815d1 15%, transparent 110%);
 }
-.caption strong, .caption span, .caption small { display: block; padding: 2px 14px; }
+.caption strong, .caption span { display: block; padding: 2px 14px; }
 .caption strong { font-size: 1.28em; }
-.stage[data-reveal="HIDDEN"] .caption { top: 45%; translate: 0 -50%; color: #f3e4ff; }
+.stage[data-reveal="HIDDEN"] .caption { top: 50%; translate: 0 -50%; color: #f3e4ff; background: none; }
 .stage[data-reveal="HIDDEN"] strong { font: 800 1.8em/1.15 monospace; letter-spacing: .12em; }
-.stage[data-reveal="HIDDEN"] small { max-width: 420px; margin: auto; font-size: .72em; }
 @media (max-width: 600px) {
     .sky [data-seal] { filter: drop-shadow(0 0 1.5px currentColor); }
 }
@@ -125,4 +137,3 @@
     .caption { font-size: 16px; }
 }
 .stage:not([data-running]) { visibility: hidden; }
-.stage[data-reveal="HIDDEN"] [data-well] { filter: drop-shadow(0 0 8px #a244ff); }

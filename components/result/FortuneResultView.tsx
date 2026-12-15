@@ -8,7 +8,7 @@ import PageLink from '@/components/common/PageLink';
 import { showMagicToast } from '@/components/common/MagicToast';
 import { clearFortuneSession, type readFortuneSession } from '@/lib/fortuneStorage';
 import FortuneScene from './FortuneScene';
-import { artPath, palettes, symbolPath } from './resultArt';
+import { night, paper, artPath, palettes, symbolPath } from './resultArt';
 import styles from './FortuneResultView.module.css';
 
 type Session = NonNullable<ReturnType<typeof readFortuneSession>>;
@@ -67,7 +67,15 @@ export default function FortuneResultView({ session }: { session: Session & { re
 
     async function handleSaveClick() {
         if (saving || !scene.current) return;
-        const drawing = scene.current;
+        // Capture the constellation before loading the exporter or waiting for fonts.
+        const drawing = scene.current.cloneNode(true) as SVGSVGElement;
+        if (result.grade === 'HEROIC') {
+            const skies = [...scene.current.querySelectorAll('[data-sky]')];
+            const visible = skies.findIndex(group => Number(getComputedStyle(group).opacity) > 0);
+            drawing.querySelectorAll('[data-sky]').forEach((group, i) => {
+                group.setAttribute('opacity', i === Math.max(0, visible) ? '1' : '0');
+            });
+        }
         setSaving(true);
         try {
             const { saveResultImage } = await import('./saveResultImage');
@@ -81,7 +89,7 @@ export default function FortuneResultView({ session }: { session: Session & { re
     }
 
     return (
-        <main className={styles.page}>
+        <main className={styles.page} style={{ backgroundColor: isHidden ? night : paper }}>
             {playing && Reveal && <Reveal result={result} message={message} sheet={sheet} onFinish={finish} />}
             <div ref={sheet} inert={playing} className={styles.sheet} data-grade={result.grade} data-special={special}
                  style={{ '--accent': palette.accent, '--ink': palette.ink } as CSSProperties}>

@@ -1,6 +1,6 @@
 import type { FortuneResult } from '@/lib/api/fortuneApi';
 import type { FortuneMessage } from '@/lib/fortuneMessages';
-import { artPath, ballCenters, palettes, symbolPath } from './resultArt';
+import { artPath, ballCenters, night, paper, palettes, symbolPath } from './resultArt';
 
 const handFont = 'YoonChoWooSan, "Apple SD Gothic Neo", sans-serif';
 const scoreFont = 'OngleipParkDahyeon, "Apple SD Gothic Neo", sans-serif';
@@ -33,8 +33,8 @@ function asDataUrl(blob: Blob) {
 }
 
 // SVG-as-image cannot resolve relative references. Embed only our same-origin art before export.
-async function paintScene(ctx: CanvasRenderingContext2D, scene: SVGSVGElement, result: FortuneResult, top: number) {
-    const copy = scene.cloneNode(true) as SVGSVGElement;
+async function paintScene(ctx: CanvasRenderingContext2D, copy: SVGSVGElement, result: FortuneResult, top: number) {
+    copy.querySelector('[data-storm]')?.remove();
     copy.setAttribute('width', '354');
     copy.setAttribute('height', '337');
     copy.querySelectorAll('text').forEach(label => label.remove());
@@ -91,20 +91,11 @@ export async function saveResultImage(scene: SVGSVGElement, result: FortuneResul
     await document.fonts.ready;
     const canvas = document.createElement('canvas');
     canvas.width = 1080;
-    canvas.height = 1350;
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('이미지를 만들 수 없어요.');
 
     const palette = palettes[result.grade];
-    ctx.scale(2, 2);
-    ctx.fillStyle = '#efefef';
-    ctx.fillRect(0, 0, 540, 675);
-    ctx.textBaseline = 'middle';
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#5558a2';
-    ctx.font = '24px ' + handFont;
-    ctx.fillText('LottoMagic', 270, 44);
-
+    const dark = result.grade === 'HIDDEN';
     let fontSize = 18;
     ctx.font = fontSize + 'px ' + handFont;
     let lines = wrappedLines(ctx, message.text, 426);
@@ -115,13 +106,25 @@ export async function saveResultImage(scene: SVGSVGElement, result: FortuneResul
     const lineHeight = fontSize * 1.28;
     const boxHeight = 96 + lines.length * lineHeight + (message.title ? 23 : 0);
     const boxTop = 70;
+    const extra = Math.max(0, Math.ceil(boxHeight - 226));
+    canvas.height = (675 + extra) * 2;
+    ctx.scale(2, 2);
+    ctx.fillStyle = dark ? night : paper;
+    ctx.fillRect(0, 0, 540, 675 + extra);
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = dark ? palette.light : '#5558a2';
+    ctx.font = '24px ' + handFont;
+    ctx.fillText('LottoMagic', 270, 44);
     ctx.beginPath();
     ctx.roundRect(31, boxTop, 478, boxHeight, result.grade === 'HIDDEN' ? 11 : 18);
-    ctx.fillStyle = palette.accent + '13';
+    ctx.fillStyle = dark ? '#292334' : palette.accent + '13';
     ctx.fill();
     ctx.strokeStyle = palette.accent;
     ctx.lineWidth = palette.cornerWidth && palette.cornerWidth >= 32 ? 2.1 : 1.4;
+    if (dark) ctx.setLineDash([132, 3, 83, 2]);
     ctx.stroke();
+    ctx.setLineDash([]);
     if (palette.cornerWidth) {
         const image = await loadImage(artPath(result.grade.toLowerCase() + '-corner'));
         for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) {
@@ -133,14 +136,14 @@ export async function saveResultImage(scene: SVGSVGElement, result: FortuneResul
         }
     }
     const symbol = symbolPath(result);
-    if (symbol) ctx.drawImage(await loadImage(symbol), 452, boxTop + 14, 34, 34);
+    if (symbol) ctx.drawImage(await loadImage(symbol), 181, 111, 37, 37);
     ctx.font = '18px ' + scoreFont;
     ctx.fillStyle = palette.ink;
     ctx.fillText((result.grade === 'HIDDEN' ? '특별 기록 발견' : '오늘의 행운') + '  ·  ' + palette.label, 270, 96);
     ctx.font = '35px ' + scoreFont;
     ctx.fillText(result.grade === 'HIDDEN' ? 'ERROR' : result.score + '점', 270, 130);
     ctx.font = fontSize + 'px ' + handFont;
-    ctx.fillStyle = '#37323b';
+    ctx.fillStyle = dark ? '#faf5ff' : '#37323b';
     lines.forEach((line, i) => ctx.fillText(line, 270, 165 + i * lineHeight));
     if (message.title) {
         ctx.font = '15px ' + handFont;
@@ -148,13 +151,13 @@ export async function saveResultImage(scene: SVGSVGElement, result: FortuneResul
         ctx.fillText(message.title, 270, boxTop + boxHeight - 16);
     }
     const sceneHeight = 310 * 337 / 354;
-    const sceneTop = boxTop + boxHeight + (597 - boxTop - boxHeight - sceneHeight) / 2;
+    const sceneTop = boxTop + boxHeight + (597 + extra - boxTop - boxHeight - sceneHeight) / 2;
     await paintScene(ctx, scene, result, sceneTop);
     ctx.font = '15px ' + handFont;
-    ctx.fillStyle = '#58576a';
-    ctx.fillText(publicSiteHost(), 270, 619);
+    ctx.fillStyle = dark ? palette.light : '#58576a';
+    ctx.fillText(publicSiteHost(), 270, 619 + extra);
     ctx.font = '14px ' + handFont;
-    ctx.fillText('행운 점수는 실제 로또 당첨 확률과 무관합니다.', 270, 648);
+    ctx.fillText('행운 점수는 실제 로또 당첨 확률과 무관합니다.', 270, 648 + extra);
 
     const png = await new Promise<Blob>((resolve, reject) => canvas.toBlob(blob => {
         if (blob) resolve(blob);
