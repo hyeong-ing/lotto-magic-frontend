@@ -1,4 +1,6 @@
 import { http, HttpResponse } from 'msw';
+import { FortuneRequestSchema } from '@/lib/api/fortuneApi';
+import catalog from './fortuneCatalog.json';
 
 const optionItems = [
     '행운',
@@ -24,6 +26,15 @@ type DrawRequestBody = {
 };
 
 export const handlers = [
+    http.get('*/api/v2/lotto/options', () => HttpResponse.json(catalog)),
+    http.post('/api/fortune/draw', async ({ request }) => {
+        const selection = FortuneRequestSchema.safeParse(await request.json().catch(() => null));
+        if (!selection.success) return HttpResponse.json({ message: '선택한 요소를 확인해주세요.' }, { status: 400 });
+        return HttpResponse.json({ result: {
+            selectedElementIds: selection.data.selectedElementIds, date: '2024-01-01', grade: 'RARE', score: 84,
+            numbers: [3, 11, 19, 27, 34, 42], messageSeed: 3,
+        } });
+    }),
     http.get('/api/lotto/options', () => {
         return HttpResponse.json({
             options: optionItems,

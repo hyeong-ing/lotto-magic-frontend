@@ -1,0 +1,165 @@
+.page {
+    font-family: var(--font-dahyeon);
+    background: #efefef;
+    color: #342f37;
+    min-height: 100svh;
+    line-height: 1.45;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+.book {
+    padding: 4px 16px max(12px, env(safe-area-inset-bottom));
+    margin: auto;
+    width: min(100%, 562px);
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+}
+.page h1, .page h2, .page p { margin: 0; }
+.page h1 { font-size: 34px; line-height: 1.2; margin: 6px 0 10px; font-weight: 500; }
+.page h2 { font-weight: 500; }
+.back, .book button, .dialog button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: transform 160ms ease-out, color 160ms ease-out, background-color 160ms ease-out, box-shadow 160ms ease-out;
+    cursor: pointer;
+}
+.back, .footer button {
+    color: #4f5287;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    border-radius: 8px;
+    border: 0;
+    background: transparent;
+    padding: 0 8px;
+}
+.back { margin-left: -8px; }
+.warning { font-size: 16px; line-height: 1.45; color: #a32d38; }
+.count, .groupTitle { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.count { color: #635d69; margin: 18px 0 8px; font-size: 16px; }
+.count strong { color: #4b4a92; font-size: 23px; font-weight: 500; }
+.progress { display: block; appearance: none; border: 0; width: 100%; height: 7px; border-radius: 99px; overflow: hidden; background-color: #d9d5db; }
+.progress::-webkit-progress-bar { background-color: #d9d5db; }
+.progress::-webkit-progress-value { border-radius: 99px; background-color: #7364ad; transition: width 250ms ease-out; }
+.progress::-moz-progress-bar { border-radius: 99px; background-color: #7364ad; }
+.tabs, .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 16px 0; }
+.tabs button, .actions button {
+    padding: 6px;
+    min-height: 58px;
+    background: white;
+    border: 1px solid #d7cedc;
+    border-radius: 16px;
+    color: #51465e;
+    font-size: 18px;
+}
+.tabs small { display: block; font-size: 15px; line-height: 1.4; }
+.tabs button[aria-selected="true"] { color: white; background: #514681; border-color: #514681; }
+.content { flex: 1; display: flex; flex-direction: column; padding: 10px 8px 0; margin: -8px -7px 0; }
+.content > [role="tabpanel"] { flex: 1 0 auto; display: flex; flex-direction: column; }
+
+.group { margin-bottom: 19px; }
+.page .firstMessage { padding: 12px; margin-bottom: 12px; border-radius: 12px; background: #eeeaf9; color: #554681; font-size: 16px; }
+.groupTitle { color: #62596a; margin-bottom: 8px; }
+.groupTitle h2 { display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.groupTitle i { width: 6px; height: 23px; border-radius: 3px; }
+.groupTitle span { font-size: 16px; }
+.messages { display: grid; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.messages li, .detailText, .secret p { font-family: var(--font-manse); }
+.messages + .lockGrid { margin-top: 7px; }
+.messages li { display: flex; align-items: center; min-height: 46px; padding: 10px 15px; line-height: 1.4; font-size: 17px; background: #fff; border: 1px solid #d7cedc; border-radius: 12px; }
+.lockGrid, .badges { display: grid; gap: 7px; }
+.lockGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.lockGrid span { min-height: 36px; border: 1px solid #d6cfd9; border-radius: 7px; background: #e9e6eb url('/fortune/badges/lock.svg') no-repeat center; }
+.badges { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.badges > * {
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 124px;
+    gap: 2px;
+    padding: 7px 2px;
+    font-size: 19px;
+    line-height: 1.35;
+    border: 1px solid #d7cedc;
+    border-radius: 14px;
+    background: #f0edf0;
+    color: #655e68;
+}
+.badges button img { margin-bottom: 4px; }
+.badges > button { background: #fffbed; border-color: #c9ad62; color: #433825; }
+.question { flex: 1; display: grid; place-items: center; padding-block: 20px; color: #62596a; font-size: 24px; line-height: 1; }
+.secret { margin: 24px 0 20px; text-align: center; background: #37323f; color: white; padding: 18px; border-radius: 14px; }
+.secret h2 { font-size: 21px; }
+.secret p { margin-top: 8px; }
+.footer { border-top: 1px solid #d7cedc; padding-top: 4px; text-align: right; }
+.footer button { font-size: 16px; color: #665770; }
+
+.dialog {
+    --enter-y: 26px;
+    --exit-y: 20px;
+    position: fixed;
+    inset: auto 0 max(14px, env(safe-area-inset-bottom));
+    margin: 0 auto;
+    width: min(calc(100% - 24px), 400px);
+    min-height: min(260px, 62dvh);
+    max-height: min(85dvh, 520px);
+    padding: 36px 23px 26px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    color: #342f37;
+    background: #fffdfa;
+    border: 1px solid #d8c594;
+    border-radius: 20px;
+    box-shadow: 0 5px 16px #362a3529;
+}
+.dialog[open] { animation: sheetIn 240ms cubic-bezier(.2,.7,.2,1) both; }
+.dialog[open]::backdrop { background: #211c2859; animation: scrimIn 200ms ease both; }
+.dialog[data-closing="true"] { animation: sheetOut 190ms cubic-bezier(.4,0,.6,1) both; }
+.dialog[data-closing="true"]::backdrop { animation: scrimOut 180ms ease both; }
+.handle { position: absolute; top: 8px; left: calc(50% - 18px); width: 36px; height: 3px; border-radius: 3px; background: #d3cad3; }
+.close { position: absolute; top: 10px; right: 7px; width: 44px; height: 44px; line-height: 1; border-radius: 50%; border: 0; background: transparent; font-size: 24px; color: #504656; }
+.badgeHeading { display: flex; gap: 14px; align-items: center; padding: 0 26px 20px 0; border-bottom: 1px solid #ebe2d4; }
+.badgeHeading span { flex: none; }
+.badgeHeading img { display: block; width: clamp(90px, 27vw, 126px); height: auto; object-fit: contain; }
+@media (max-width: 400px) {
+    .badgeHeading { flex-direction: column; padding-right: 0; text-align: center; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .badgeHeading span:hover img, .badges button:hover img { animation: spin-badge 2.4s linear infinite; }
+}
+@keyframes spin-badge { to { transform: perspective(500px) rotateY(360deg); } }
+.badgeHeading p { font-size: 18px; color: #705a38; }
+.badgeHeading h2 { margin: 5px 0 0; font-size: 26px; line-height: 1.2; }
+.page .detailText { margin-top: 18px; font-size: 20px; line-height: 1.4; }
+.page .resetTitle { font-size: 24px; margin: 0 24px 14px 0; }
+.actions { margin: 22px 0 0; }
+.actions button { min-height: 44px; font-size: 16px; }
+.actions button:last-child { color: #992c37; background: #fff2f1; border-color: #dfbbc0; }
+
+@media (hover: hover) {
+    .back:hover, .footer button:hover, .close:hover { background: #e6e0ec; color: #3e365e; }
+    .badges > button:hover { box-shadow: 0 3px 9px #342f3723; }
+    .tabs button:not([aria-selected="true"]):hover, .actions button:hover { background: #f5f1fa; }
+}
+.book button:active, .back:active, .dialog button:active { transform: scale(.97); }
+.page :focus-visible { outline: 3px solid #6253a4; outline-offset: 2px; }
+@media (min-width: 650px) {
+    .dialog { --enter-y: 10px; --exit-y: 6px; inset: 0; margin: auto; height: fit-content; }
+    .handle { display: none; }
+}
+@media (min-height: 550px) {
+    .book { height: 100dvh; min-height: 0; }
+    .content { overflow-y: auto; overscroll-behavior: contain; }
+}
+@keyframes sheetIn { from { opacity: 0; transform: translateY(var(--enter-y)); } to { opacity: 1; transform: translateY(0); } }
+@keyframes sheetOut { to { opacity: 0; transform: translateY(var(--exit-y)); } }
+@keyframes scrimIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scrimOut { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .dialog[open], .dialog[open]::backdrop { animation-duration: 1ms; --enter-y: 0px; --exit-y: 0px; }
+    .page :is(a, button), .progress::-webkit-progress-value { transition: none; }
+    .book button:hover, .book button:active, .back:active, .dialog button:active { transform: none; }
+}

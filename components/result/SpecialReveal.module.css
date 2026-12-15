@@ -1,0 +1,128 @@
+.stage {
+    --size: min(105vw, 72dvh, 610px);
+    --night: #21170e;
+    --light: #ffda76;
+    --aura: #a76520;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    overflow: hidden;
+    touch-action: none;
+    overscroll-behavior: contain;
+    isolation: isolate;
+    color: var(--light);
+    font-family: var(--font-dahyeon);
+}
+.stage[data-reveal="SUPREME"] {
+    --night: #210b20;
+    --light: #ff88b3;
+    --aura: #cf104f;
+}
+.stage[data-reveal="HIDDEN"] {
+    --night: #10182f;
+    --light: #7ddaff;
+    --aura: #356bae;
+}
+.stage[data-badge="legend-animal"] { --aura: #607f38; }
+.stage[data-badge="legend-love"] { --aura: #b74d4a; }
+.stage[data-badge="legend-space"] { --night: #180f2b; }
+.backdrop, .dust, .rays {
+    position: absolute;
+    inset: 0;
+}
+.backdrop {
+    background: radial-gradient(ellipse closest-side at 50% 45%, var(--aura), transparent 130%), var(--night);
+}
+.rays {
+    background: repeating-conic-gradient(from 12deg at 50% 45%, transparent 0deg 8deg, #fff5c632 9deg, transparent 12deg 19deg, #ffefb526 20deg 22deg, transparent 26deg 30deg);
+    mask-image: radial-gradient(ellipse at 50% 45%, #000, transparent 71%);
+}
+.stage[data-badge="legend-daily"] .rays { background-color: #ffba422e; }
+.sky, .core, .column, .prize {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    left: 50%;
+    top: 45%;
+    margin: calc(var(--size) * -.5) 0 0 calc(var(--size) * -.5);
+    overflow: visible;
+}
+.sky { color: var(--light); }
+.sky [data-seal], .sky [data-well] { filter: drop-shadow(0 0 3px currentColor); }
+.core {
+    background: radial-gradient(closest-side, white 1%, #fff8ca 5%, var(--light) 12%, transparent 62%);
+    mix-blend-mode: screen;
+}
+.column {
+    width: calc(var(--size) * .59);
+    height: 105%;
+    margin: -52.5dvh 0 0 calc(var(--size) * -.295);
+    background: linear-gradient(90deg, transparent, #ffd47155 9%, #ffe39bba 10%, #ffe57842 11%, #ffffe3 50%, #ffe57842 89%, #ffe39bba 90%, #ffd47155 91%, transparent);
+    mask-image: linear-gradient(transparent, black 23% 74%, transparent);
+    transform-origin: 50% 72%;
+}
+.prize {
+    width: calc(var(--size) * .55);
+    height: calc(var(--size) * .55);
+    margin: calc(var(--size) * -.275) 0 0 calc(var(--size) * -.275);
+    filter: drop-shadow(0 0 12px #ffe28c);
+}
+/* Anchor even oversized circles by their radius. GSAP owns the transform. */
+.stage[data-reveal="SUPREME"] :is(.sky, .core, .prize) {
+    --diameter: var(--size);
+    width: var(--diameter);
+    height: var(--diameter);
+    left: calc(50% - var(--diameter) / 2);
+    top: calc(45% - var(--diameter) / 2);
+    margin: 0;
+    transform-origin: center;
+}
+.stage[data-reveal="SUPREME"] .prize { --diameter: calc(var(--size) * .55); }
+.stage[data-reveal="SUPREME"] .caption strong { width: fit-content; margin-inline: auto; }
+.prize img, .prize svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+.prize i {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(closest-side, #fff, #fffaab 18%, transparent) 50% 0 / 20% 20% no-repeat;
+}
+.prize i::before {
+    content: '';
+    position: absolute;
+    left: 39%;
+    top: -1%;
+    width: 22%;
+    aspect-ratio: 1;
+    background: white;
+    clip-path: polygon(50% 0, 55% 44%, 90% 50%, 55% 56%, 50% 100%, 45% 56%, 10% 50%, 45% 44%);
+}
+.caption {
+    position: absolute;
+    top: calc(45% + var(--size) * .307);
+    width: 100%;
+    text-align: center;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    color: #fff8d4;
+    font-size: clamp(19px, 3.5dvh, 32px);
+    line-height: 1.25;
+    text-shadow: 0 2px 6px var(--night), 0 0 14px var(--light);
+    background: radial-gradient(ellipse closest-side, #190815d1 15%, transparent 110%);
+}
+.caption strong, .caption span, .caption small { display: block; padding: 2px 14px; }
+.caption strong { font-size: 1.28em; }
+.stage[data-reveal="HIDDEN"] .caption { top: 45%; translate: 0 -50%; color: #f3e4ff; }
+.stage[data-reveal="HIDDEN"] strong { font: 800 1.8em/1.15 monospace; letter-spacing: .12em; }
+.stage[data-reveal="HIDDEN"] small { max-width: 420px; margin: auto; font-size: .72em; }
+@media (max-width: 600px) {
+    .sky [data-seal] { filter: drop-shadow(0 0 1.5px currentColor); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .stage { display: none; }
+}
+
+@media (max-height: 470px) {
+    .stage { --size: min(95vw, 61dvh); }
+    .caption { font-size: 16px; }
+}
+.stage:not([data-running]) { visibility: hidden; }
+.stage[data-reveal="HIDDEN"] [data-well] { filter: drop-shadow(0 0 8px #a244ff); }

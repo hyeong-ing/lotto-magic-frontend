@@ -20,10 +20,16 @@
   font-display: swap;
 }
 
-* {
-  box-sizing: border-box;
-  font-family: 'YoonChoWooSan', sans-serif !important;
+:root {
+  --font-manse: 'YoonChoWooSan', sans-serif;
+  --font-dahyeon: 'OngleipParkDahyeon', sans-serif;
+  --button-lavender: #e8e2f3;
+  --button-lavender-border: #9686b2;
+  --button-lavender-ink: #4e426d;
+  --button-lavender-hover: #ded5ee;
 }
+
+* { box-sizing: border-box; }
 
 html,
 body {
@@ -32,14 +38,43 @@ body {
 }
 
 body {
-  background-color: #f8f5ef;
+  background-color: #efefef;
   color: #222;
-  font-family: 'YoonChoWooSan', sans-serif;
+  font-family: var(--font-manse);
 }
 
 button, input, textarea, select {
-  font-family: 'YoonChoWooSan', sans-serif;
   font: inherit;
 }
 
 
+.route-surface { animation: route-arrive 280ms cubic-bezier(.2,.72,.28,1) both; }
+@keyframes route-arrive {
+  from { opacity: .35; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+:where(button:enabled, a[href]) {
+  touch-action: manipulation;
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease, translate 160ms ease;
+}
+:where(button:enabled) { cursor: pointer; }
+:where(button, a):focus-visible { outline: 3px solid #514487; outline-offset: 3px; }
+@media (hover:hover) and (pointer:fine) {
+  :where(button:enabled, a[href]):hover { filter: brightness(.96); }
+}
+:where(button:enabled, a[href]):active { translate: 0 1px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  :where(button:enabled, a[href]):active { translate: none; }
+}
+
+html[data-changing-page] .route-surface { animation: none; }
+::view-transition-old(root) { animation: route-depart 150ms ease-out both; }
+::view-transition-new(root) { animation: route-arrive 230ms cubic-bezier(.2,.72,.28,1) both; }
+@keyframes route-depart { to { opacity: 0; transform: translateY(-4px); } }

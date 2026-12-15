@@ -1,0 +1,144 @@
+.page {
+    min-height: 100dvh;
+    background: #efefef;
+    color: #37323b;
+    padding: 15px 16px max(32px, env(safe-area-inset-bottom));
+}
+.sheet {
+    width: min(100%, 358px);
+    margin: 0 auto;
+    text-align: center;
+    --ease: cubic-bezier(.2,.75,.24,1);
+}
+.sheet[inert] { opacity: 0; }
+.sheet[inert] .symbol { visibility: hidden; }
+.card {
+    position: relative;
+    display: grid;
+    gap: 5px;
+    justify-items: center;
+    margin: 10px 4px 0;
+    padding: 15px 18px 16px;
+    border-radius: 18px;
+    border: 1.5px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 7%, #efefef);
+    color: var(--ink);
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+}
+.card h2, .card p, .registration { margin: 0; font-weight: 400; }
+.card h2, .score, .registration, .mainLinks, .ball text { font-family: var(--font-dahyeon); }
+.card h2 { font-size: 17px; line-height: 1.4; }
+.score { display: flex; align-items: center; gap: 8px; font-size: clamp(32px, 10vw, 42px); font-weight: 400; line-height: 1.22; }
+.message {
+    font-size: 18px;
+    line-height: 1.45;
+    color: #37323b;
+    white-space: pre-line;
+}
+.title { font-size: 16px; line-height: 1.4; }
+.sheet[data-grade="BASIC"] .card { border-radius: 12px; border-width: 1px; }
+.sheet:is([data-grade="COMMON"], [data-grade="ADVANCED"]) .card { border-radius: 14px; }
+.sheet:is([data-special="true"], [data-grade="HEROIC"]) .card { border-width: 2px; }
+.sheet[data-grade="HIDDEN"] .card { border-radius: 10px; }
+.symbol { object-fit: contain; }
+.corners { position: absolute; pointer-events: none; inset: 0; }
+.corners i {
+    position: absolute;
+    width: var(--corner-width);
+    height: 19px;
+    background: var(--corner) no-repeat left top / contain;
+}
+.corners i:nth-child(1) { top: 5px; left: 7px; }
+.corners i:nth-child(2) { top: 5px; right: 7px; transform: scaleX(-1); }
+.corners i:nth-child(3) { bottom: 5px; left: 7px; transform: scaleY(-1); }
+.corners i:nth-child(4) { bottom: 5px; right: 7px; transform: scale(-1); }
+.scene { display: block; width: calc(100% - 4px); margin: 18px auto 0; height: auto; overflow: visible; }
+.ball, .circle, .dust, .glint { transform-box: fill-box; transform-origin: center; }
+.actions { padding: 0 6px; }
+.registration { color: var(--ink); font-size: 16px; line-height: 1.5; margin-top: 3px; }
+.registration[data-failed="true"] { color: #98343d; }
+.mainLinks, .tools { display: grid; }
+.mainLinks { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+.tools { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 7px; }
+.mainLinks a, .tools :is(a, button) {
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 160ms var(--ease), background-color 200ms var(--ease), box-shadow 200ms var(--ease);
+}
+.mainLinks a {
+    min-height: 50px;
+    padding: 8px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--button-lavender-border);
+    color: var(--button-lavender-ink);
+    background: var(--button-lavender);
+    font-size: 18px;
+}
+.tools :is(a, button) {
+    min-height: 44px;
+    border: 0;
+    padding: 5px 2px;
+    border-radius: 9px;
+    color: #454f88;
+    background: transparent;
+    font-size: 16px;
+}
+.tools button:disabled { opacity: .65; cursor: wait; }
+.mainLinks a:focus-visible, .tools :is(a, button):focus-visible { outline: 3px solid #674599; outline-offset: 2px; }
+@media (hover: hover) {
+    .mainLinks a:hover { background: var(--button-lavender-hover); box-shadow: 0 3px 8px #48395818; }
+    .tools :is(a, button):not(:disabled):hover { background: #e3deeb; }
+}
+.mainLinks a:active, .tools :is(a, button):not(:disabled):active { transform: scale(.97); }
+@media (prefers-reduced-motion: no-preference) {
+    .circle { animation: circle-float 3.4s ease-in-out infinite; }
+    .heart { animation: heart-light var(--cycle) ease-in-out infinite; }
+    .halo { animation: line-light var(--cycle) calc(var(--cycle) / -4) ease-in-out infinite; }
+    .sheet[data-grade="HIDDEN"] .halo { animation-name: surge; }
+    .dust { animation: shower 3.6s ease-in infinite; }
+    .glints { display: inline; fill: var(--accent); pointer-events: none; }
+    .glint { animation: fall 4s ease-in infinite; }
+    .ball {
+        --float-delay: calc(var(--ball-index) * 120ms);
+        animation: ball-float 2.4s var(--float-delay) ease-in-out infinite;
+    }
+}
+@keyframes circle-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+@keyframes heart-light {
+    0%, 100% { opacity: .22; }
+    50% { opacity: .68; }
+}
+@keyframes line-light {
+    0%, 100% { opacity: calc(.36 * var(--glow)); }
+    50% { opacity: calc(.9 * var(--glow)); }
+}
+@keyframes surge {
+    0%, 41%, 100% { opacity: .2; }
+    23%, 78% { opacity: var(--glow); }
+    64% { opacity: .42; }
+}
+@keyframes shower {
+    0% { opacity: 0; transform: translate(9px, -32px); }
+    25%, 65% { opacity: .95; }
+    95%, 100% { opacity: 0; transform: translate(-8px, 24px); }
+}
+@keyframes fall {
+    0% { opacity: 0; transform: translate(0, -65px) scale(.45); }
+    20% { opacity: 1; }
+    50% { opacity: .9; }
+    72%, 100% { opacity: 0; transform: translate(var(--drift), 36px) scale(1.2); }
+}
+@keyframes ball-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mainLinks a, .tools :is(a, button) { transition-property: background-color; transform: none !important; }
+}

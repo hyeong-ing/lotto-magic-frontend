@@ -1,13 +1,16 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import clsx from 'clsx';
 
 import styles from './ResultPage.module.css';
+import FortuneResultView from './FortuneResultView';
 import { showMagicToast } from '@/components/common/MagicToast';
+import { consumeReveal } from '@/lib/fortuneFlow';
+import { readFortuneSession } from '@/lib/fortuneStorage';
 import {
     LottoDrawResponseSchema,
     type LottoDrawResponse,
@@ -22,42 +25,16 @@ type SpellTone =
     | 'purple'
     | 'black';
 
-type SpellItem = {
-    tone: SpellTone;
-};
-
-const spellItemsByNumber: Record<number, SpellItem> = {
-    1: {
-        tone: 'red',
-    },
-    2: {
-        tone: 'orange',
-    },
-    3: {
-        tone: 'orange',
-    },
-    4: {
-        tone: 'green',
-    },
-    5: {
-        tone: 'blue',
-    },
-    6: {
-        tone: 'blue',
-    },
-    7: {
-        tone: 'purple',
-    },
-    8: {
-        tone: 'pink',
-    },
-    9: {
-        tone: 'black',
-    },
-};
-
-const defaultSpellItem: SpellItem = {
-    tone: 'red',
+const spellTones: Record<number, SpellTone> = {
+    1: 'red',
+    2: 'orange',
+    3: 'orange',
+    4: 'green',
+    5: 'blue',
+    6: 'blue',
+    7: 'purple',
+    8: 'pink',
+    9: 'black',
 };
 
 const ballPositionClasses = [
@@ -69,8 +46,12 @@ const ballPositionClasses = [
     styles.ballPosition6,
 ];
 
-function getSpellItemByNumber(spellNumber: number): SpellItem {
-    return spellItemsByNumber[spellNumber] ?? defaultSpellItem;
+function clearSavedResult() {
+    try {
+        sessionStorage.removeItem('lotto-result');
+    } catch (error) {
+        console.error(error);
+    }
 }
 
 function getBallColorClass(number: number) {
@@ -97,34 +78,30 @@ export default function ResultPage() {
     const router = useRouter();
 
     const [result, setResult] = useState<LottoDrawResponse | null>(null);
-
-    const spellItem = useMemo(() => {
-        if (!result) {
-            return null;
-        }
-
-        return getSpellItemByNumber(result.spellNumber);
-    }, [result]);
-
-    const copiedNumberText = useMemo(() => {
-        if (!result) {
-            return '';
-        }
-
-        return result.numbers.join(', ');
-    }, [result]);
+    const [fortune, setFortune] = useState<(NonNullable<ReturnType<typeof readFortuneSession>> & { reveal: boolean }) | null>(null);
 
     useEffect(() => {
         const timer = window.setTimeout(() => {
-            const savedResult = sessionStorage.getItem('lotto-result');
-
-            if (!savedResult) {
-                showMagicToast('저장된 결과가 없어요.');
+            const temporary = new URLSearchParams(window.location.search).get('temporary') === '1';
+            const session = readFortuneSession(temporary);
+            if (session) {
+                const reveal = consumeReveal(session.result.grade) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                setFortune({ ...session, reveal });
+                return;
+            }
+            if (temporary) {
+                showMagicToast('임시 결과를 복원할 수 없어요. 새로 뽑아주세요.');
                 router.replace('/');
                 return;
             }
-
             try {
+                const savedResult = sessionStorage.getItem('lotto-result');
+
+                if (!savedResult) {
+                    showMagicToast('저장된 결과가 없어요.');
+                    router.replace('/');
+                    return;
+                }
                 const parsedJson = JSON.parse(savedResult);
                 const safeResult = LottoDrawResponseSchema.parse(parsedJson);
 
@@ -132,7 +109,7 @@ export default function ResultPage() {
             } catch (error) {
                 console.error(error);
 
-                sessionStorage.removeItem('lotto-result');
+                clearSavedResult();
                 showMagicToast('결과 정보를 읽지 못했어요.');
                 router.replace('/');
             }
@@ -142,24 +119,26 @@ export default function ResultPage() {
     }, [router]);
 
     const handleRetryClick = () => {
-        sessionStorage.removeItem('lotto-result');
+        clearSavedResult();
         router.push('/');
     };
 
     const handleCopyClick = async () => {
-        if (!copiedNumberText) {
+        if (!result) {
             showMagicToast('복사할 번호가 없어요.');
             return;
         }
 
         try {
-            await navigator.clipboard.writeText(copiedNumberText);
+            await navigator.clipboard.writeText(result.numbers.join(', '));
             showMagicToast('복사완료!');
         } catch (error) {
             console.error(error);
             showMagicToast('번호 복사에 실패했어요.');
         }
     };
+
+    if (fortune) return <FortuneResultView session={fortune} />;
 
     if (!result) {
         return (
@@ -195,46 +174,44 @@ export default function ResultPage() {
                     className={styles.magicStage}
                     aria-label="생성된 로또 번호"
                 >
-                    {spellItem && (
-                        <motion.div
-                            className={styles.spellImageFrame}
-                            data-tone={spellItem.tone}
-                            initial={{
-                                opacity: 0,
-                                y: 24,
-                                scale: 0.96,
-                            }}
-                            animate={{
-                                opacity: 1,
-                                y: [0, -5, 0],
-                                scale: 1,
-                            }}
-                            transition={{
-                                opacity: {
-                                    duration: 0.75,
-                                    ease: 'easeOut',
-                                },
-                                scale: {
-                                    duration: 0.75,
-                                    ease: 'easeOut',
-                                },
-                                y: {
-                                    duration: 3.4,
-                                    repeat: Infinity,
-                                    ease: 'easeInOut',
-                                },
-                            }}
-                        >
-                            <Image
-                                src={result.spellImageUrl}
-                                alt="랜덤 마법진"
-                                width={366}
-                                height={260}
-                                priority
-                                className={styles.spellImage}
-                            />
-                        </motion.div>
-                    )}
+                    <motion.div
+                        className={styles.spellImageFrame}
+                        data-tone={spellTones[result.spellNumber] ?? 'red'}
+                        initial={{
+                            opacity: 0,
+                            y: 24,
+                            scale: 0.96,
+                        }}
+                        animate={{
+                            opacity: 1,
+                            y: [0, -5, 0],
+                            scale: 1,
+                        }}
+                        transition={{
+                            opacity: {
+                                duration: 0.75,
+                                ease: 'easeOut',
+                            },
+                            scale: {
+                                duration: 0.75,
+                                ease: 'easeOut',
+                            },
+                            y: {
+                                duration: 3.4,
+                                repeat: Infinity,
+                                ease: 'easeInOut',
+                            },
+                        }}
+                    >
+                        <Image
+                            src={result.spellImageUrl}
+                            alt="랜덤 마법진"
+                            width={366}
+                            height={260}
+                            priority
+                            className={styles.spellImage}
+                        />
+                    </motion.div>
 
                     <div className={styles.ballArea}>
                         {result.numbers.map((number, index) => (

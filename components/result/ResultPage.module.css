@@ -433,7 +433,6 @@
 }
 
 .resultButton:hover {
-    transform: translateY(-3px);
     color: #8c5bea;
     text-shadow: 0 5px 10px rgba(140, 91, 234, 0.18);
 }

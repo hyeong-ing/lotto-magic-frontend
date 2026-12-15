@@ -186,3 +186,8 @@ const result = LottoDrawResponseSchema.parse(JSON.parse(savedResult));
 + 실제 백엔드와 연결할 때는 `.env.local`에 `NEXT_PUBLIC_API_BASE_URL=http://localhost:8080`을 설정하고 백엔드를 실행합니다.
 + 백엔드 없이 MSW로 확인하려면 `npx msw init public --save`를 한 번 실행하고, `.env.local`에 `NEXT_PUBLIC_API_MOCKING=enabled`를 설정한 뒤 개발 서버를 실행합니다.
 
+
+
+## V2 개발
+
+[개발 및 검증 안내](V2.md) · 작업 브랜치는 `develop`입니다. 운영 반영은 출시 승인 후 진행합니다.

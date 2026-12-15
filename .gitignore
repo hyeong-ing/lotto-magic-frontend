@@ -40,3 +40,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# Local workspace
+.idea/
+.lottomagic-private/
+hidden-content.json

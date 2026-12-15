@@ -3,6 +3,7 @@ import './globals.css';
 
 import MswProvider from '@/components/providers/MswProvider';
 import QueryProvider from '@/components/providers/QueryProvider';
+import { RouteCommit } from '@/components/common/PageLink';
 import { MagicToaster } from '@/components/common/MagicToast';
 
 const siteName = '로또 번호 생성 마법진';
@@ -91,6 +92,7 @@ export default function RootLayout({
         <body>
         <MswProvider>
             <QueryProvider>
+                <RouteCommit />
                 {children}
                 <MagicToaster />
             </QueryProvider>

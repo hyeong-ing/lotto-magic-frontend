@@ -1,0 +1,640 @@
+{
+  "themes": [
+    {
+      "id": "space",
+      "name": "우주",
+      "elements": [
+        {
+          "id": "space-01",
+          "name": "별",
+          "emoji": "⭐"
+        },
+        {
+          "id": "space-02",
+          "name": "태양",
+          "emoji": "☀️"
+        },
+        {
+          "id": "space-03",
+          "name": "지구",
+          "emoji": "🌍"
+        },
+        {
+          "id": "space-04",
+          "name": "달",
+          "emoji": "🌙"
+        },
+        {
+          "id": "space-05",
+          "name": "토성",
+          "emoji": "🪐"
+        },
+        {
+          "id": "space-06",
+          "name": "블랙홀",
+          "emoji": "⚫"
+        },
+        {
+          "id": "space-07",
+          "name": "화이트홀",
+          "emoji": "⚪"
+        },
+        {
+          "id": "space-08",
+          "name": "외계인",
+          "emoji": "👽"
+        },
+        {
+          "id": "space-09",
+          "name": "금성",
+          "emoji": "🟡"
+        },
+        {
+          "id": "space-10",
+          "name": "화성",
+          "emoji": "🔴"
+        },
+        {
+          "id": "space-11",
+          "name": "검은달",
+          "emoji": "🌚"
+        },
+        {
+          "id": "space-12",
+          "name": "별똥별",
+          "emoji": "💫"
+        },
+        {
+          "id": "space-13",
+          "name": "인공위성",
+          "emoji": "🛰️"
+        },
+        {
+          "id": "space-14",
+          "name": "혜성",
+          "emoji": "☄️"
+        },
+        {
+          "id": "space-15",
+          "name": "유성",
+          "emoji": "🌠"
+        },
+        {
+          "id": "space-16",
+          "name": "운석",
+          "emoji": "🪨"
+        },
+        {
+          "id": "space-17",
+          "name": "은하수",
+          "emoji": "🌌"
+        },
+        {
+          "id": "space-18",
+          "name": "성운",
+          "emoji": "✨"
+        },
+        {
+          "id": "space-19",
+          "name": "로켓",
+          "emoji": "🚀"
+        },
+        {
+          "id": "space-20",
+          "name": "UFO",
+          "emoji": "🛸"
+        }
+      ]
+    },
+    {
+      "id": "luck",
+      "name": "행운",
+      "elements": [
+        {
+          "id": "luck-01",
+          "name": "네잎클로버",
+          "emoji": "🍀"
+        },
+        {
+          "id": "luck-02",
+          "name": "말발굽",
+          "emoji": "🧲"
+        },
+        {
+          "id": "luck-03",
+          "name": "금화",
+          "emoji": "🪙"
+        },
+        {
+          "id": "luck-04",
+          "name": "황금열쇠",
+          "emoji": "🔑"
+        },
+        {
+          "id": "luck-05",
+          "name": "다이아몬드",
+          "emoji": "💎"
+        },
+        {
+          "id": "luck-06",
+          "name": "왕관",
+          "emoji": "👑"
+        },
+        {
+          "id": "luck-07",
+          "name": "복주머니",
+          "emoji": "🧧"
+        },
+        {
+          "id": "luck-08",
+          "name": "무지개",
+          "emoji": "🌈"
+        },
+        {
+          "id": "luck-09",
+          "name": "황금돼지",
+          "emoji": "🐷"
+        },
+        {
+          "id": "luck-10",
+          "name": "수정구슬",
+          "emoji": "🔮"
+        },
+        {
+          "id": "luck-11",
+          "name": "마법봉",
+          "emoji": "🪄"
+        },
+        {
+          "id": "luck-12",
+          "name": "황금종",
+          "emoji": "🔔"
+        },
+        {
+          "id": "luck-13",
+          "name": "깃털",
+          "emoji": "🪶"
+        },
+        {
+          "id": "luck-14",
+          "name": "주사위",
+          "emoji": "🎲"
+        },
+        {
+          "id": "luck-15",
+          "name": "요정",
+          "emoji": "🧚🏻"
+        },
+        {
+          "id": "luck-16",
+          "name": "보물상자",
+          "emoji": "🗝️"
+        },
+        {
+          "id": "luck-17",
+          "name": "지니",
+          "emoji": "🧞‍♂️"
+        },
+        {
+          "id": "luck-18",
+          "name": "연꽃",
+          "emoji": "🪷"
+        },
+        {
+          "id": "luck-19",
+          "name": "유니콘",
+          "emoji": "🦄"
+        },
+        {
+          "id": "luck-20",
+          "name": "돈주머니",
+          "emoji": "💰"
+        }
+      ]
+    },
+    {
+      "id": "animal",
+      "name": "동물",
+      "elements": [
+        {
+          "id": "animal-01",
+          "name": "고양이",
+          "emoji": "🐈"
+        },
+        {
+          "id": "animal-02",
+          "name": "강아지",
+          "emoji": "🐕"
+        },
+        {
+          "id": "animal-03",
+          "name": "토끼",
+          "emoji": "🐇"
+        },
+        {
+          "id": "animal-04",
+          "name": "여우",
+          "emoji": "🦊"
+        },
+        {
+          "id": "animal-05",
+          "name": "늑대",
+          "emoji": "🐺"
+        },
+        {
+          "id": "animal-06",
+          "name": "사자",
+          "emoji": "🦁"
+        },
+        {
+          "id": "animal-07",
+          "name": "호랑이",
+          "emoji": "🐯"
+        },
+        {
+          "id": "animal-08",
+          "name": "곰",
+          "emoji": "🐻"
+        },
+        {
+          "id": "animal-09",
+          "name": "판다",
+          "emoji": "🐼"
+        },
+        {
+          "id": "animal-10",
+          "name": "코알라",
+          "emoji": "🐨"
+        },
+        {
+          "id": "animal-11",
+          "name": "코끼리",
+          "emoji": "🐘"
+        },
+        {
+          "id": "animal-12",
+          "name": "기린",
+          "emoji": "🦒"
+        },
+        {
+          "id": "animal-13",
+          "name": "사슴",
+          "emoji": "🦌"
+        },
+        {
+          "id": "animal-14",
+          "name": "다람쥐",
+          "emoji": "🐿️"
+        },
+        {
+          "id": "animal-15",
+          "name": "부엉이",
+          "emoji": "🦉"
+        },
+        {
+          "id": "animal-16",
+          "name": "펭귄",
+          "emoji": "🐧"
+        },
+        {
+          "id": "animal-17",
+          "name": "돌고래",
+          "emoji": "🐬"
+        },
+        {
+          "id": "animal-18",
+          "name": "용",
+          "emoji": "🐉"
+        },
+        {
+          "id": "animal-19",
+          "name": "거북이",
+          "emoji": "🐢"
+        },
+        {
+          "id": "animal-20",
+          "name": "수달",
+          "emoji": "🦦"
+        }
+      ]
+    },
+    {
+      "id": "love",
+      "name": "사랑",
+      "elements": [
+        {
+          "id": "love-01",
+          "name": "하트",
+          "emoji": "❤️"
+        },
+        {
+          "id": "love-02",
+          "name": "장미",
+          "emoji": "🌹"
+        },
+        {
+          "id": "love-03",
+          "name": "튤립",
+          "emoji": "🌷"
+        },
+        {
+          "id": "love-04",
+          "name": "러브레터",
+          "emoji": "💌"
+        },
+        {
+          "id": "love-05",
+          "name": "반지",
+          "emoji": "💍"
+        },
+        {
+          "id": "love-06",
+          "name": "리본",
+          "emoji": "🎀"
+        },
+        {
+          "id": "love-07",
+          "name": "곰인형",
+          "emoji": "🧸"
+        },
+        {
+          "id": "love-08",
+          "name": "초콜릿",
+          "emoji": "🍫"
+        },
+        {
+          "id": "love-09",
+          "name": "딸기",
+          "emoji": "🍓"
+        },
+        {
+          "id": "love-10",
+          "name": "체리",
+          "emoji": "🍒"
+        },
+        {
+          "id": "love-11",
+          "name": "케이크",
+          "emoji": "🎂"
+        },
+        {
+          "id": "love-12",
+          "name": "백조",
+          "emoji": "🦢"
+        },
+        {
+          "id": "love-13",
+          "name": "비둘기",
+          "emoji": "🕊️"
+        },
+        {
+          "id": "love-14",
+          "name": "진주",
+          "emoji": "🐚"
+        },
+        {
+          "id": "love-15",
+          "name": "청첩장",
+          "emoji": "🎟️"
+        },
+        {
+          "id": "love-16",
+          "name": "자물쇠",
+          "emoji": "🔒"
+        },
+        {
+          "id": "love-17",
+          "name": "큐피드",
+          "emoji": "💘"
+        },
+        {
+          "id": "love-18",
+          "name": "꽃다발",
+          "emoji": "💐"
+        },
+        {
+          "id": "love-19",
+          "name": "선물상자",
+          "emoji": "🎁"
+        },
+        {
+          "id": "love-20",
+          "name": "불꽃놀이",
+          "emoji": "🎆"
+        }
+      ]
+    },
+    {
+      "id": "daily",
+      "name": "일상",
+      "elements": [
+        {
+          "id": "daily-01",
+          "name": "커피",
+          "emoji": "☕"
+        },
+        {
+          "id": "daily-02",
+          "name": "책",
+          "emoji": "📚"
+        },
+        {
+          "id": "daily-03",
+          "name": "헤드폰",
+          "emoji": "🎧"
+        },
+        {
+          "id": "daily-04",
+          "name": "카메라",
+          "emoji": "📷"
+        },
+        {
+          "id": "daily-05",
+          "name": "맥주",
+          "emoji": "🍺"
+        },
+        {
+          "id": "daily-06",
+          "name": "알람시계",
+          "emoji": "⏰"
+        },
+        {
+          "id": "daily-07",
+          "name": "거울",
+          "emoji": "🪞"
+        },
+        {
+          "id": "daily-08",
+          "name": "연필",
+          "emoji": "✏️"
+        },
+        {
+          "id": "daily-09",
+          "name": "그림",
+          "emoji": "🎨"
+        },
+        {
+          "id": "daily-10",
+          "name": "피아노",
+          "emoji": "🎹"
+        },
+        {
+          "id": "daily-11",
+          "name": "기타",
+          "emoji": "🎸"
+        },
+        {
+          "id": "daily-12",
+          "name": "여행",
+          "emoji": "🧳"
+        },
+        {
+          "id": "daily-13",
+          "name": "자전거",
+          "emoji": "🚲"
+        },
+        {
+          "id": "daily-14",
+          "name": "우산",
+          "emoji": "☂️"
+        },
+        {
+          "id": "daily-15",
+          "name": "화분",
+          "emoji": "🪴"
+        },
+        {
+          "id": "daily-16",
+          "name": "운동",
+          "emoji": "🤸🏻"
+        },
+        {
+          "id": "daily-17",
+          "name": "침대",
+          "emoji": "🛏️"
+        },
+        {
+          "id": "daily-18",
+          "name": "소파",
+          "emoji": "🛋️"
+        },
+        {
+          "id": "daily-19",
+          "name": "달력",
+          "emoji": "📅"
+        },
+        {
+          "id": "daily-20",
+          "name": "쇼핑",
+          "emoji": "🛍️"
+        }
+      ]
+    },
+    {
+      "id": "nature",
+      "name": "자연",
+      "elements": [
+        {
+          "id": "nature-01",
+          "name": "벚꽃",
+          "emoji": "🌸"
+        },
+        {
+          "id": "nature-02",
+          "name": "새싹",
+          "emoji": "🌱"
+        },
+        {
+          "id": "nature-03",
+          "name": "민들레",
+          "emoji": "🌼"
+        },
+        {
+          "id": "nature-04",
+          "name": "풀잎",
+          "emoji": "🌿"
+        },
+        {
+          "id": "nature-05",
+          "name": "나무",
+          "emoji": "🌳"
+        },
+        {
+          "id": "nature-06",
+          "name": "파도",
+          "emoji": "🌊"
+        },
+        {
+          "id": "nature-07",
+          "name": "해바라기",
+          "emoji": "🌻"
+        },
+        {
+          "id": "nature-08",
+          "name": "섬",
+          "emoji": "🏝️"
+        },
+        {
+          "id": "nature-09",
+          "name": "조개",
+          "emoji": "🐚"
+        },
+        {
+          "id": "nature-10",
+          "name": "수박",
+          "emoji": "🍉"
+        },
+        {
+          "id": "nature-11",
+          "name": "단풍",
+          "emoji": "🍁"
+        },
+        {
+          "id": "nature-12",
+          "name": "도토리",
+          "emoji": "🌰"
+        },
+        {
+          "id": "nature-13",
+          "name": "낙엽",
+          "emoji": "🍂"
+        },
+        {
+          "id": "nature-14",
+          "name": "갈대",
+          "emoji": "🌾"
+        },
+        {
+          "id": "nature-15",
+          "name": "독버섯",
+          "emoji": "🍄"
+        },
+        {
+          "id": "nature-16",
+          "name": "눈꽃",
+          "emoji": "❄️"
+        },
+        {
+          "id": "nature-17",
+          "name": "눈사람",
+          "emoji": "⛄"
+        },
+        {
+          "id": "nature-18",
+          "name": "토네이도",
+          "emoji": "🌪️"
+        },
+        {
+          "id": "nature-19",
+          "name": "설산",
+          "emoji": "🏔️"
+        },
+        {
+          "id": "nature-20",
+          "name": "바람",
+          "emoji": "🌬️"
+        }
+      ]
+    }
+  ]
+}
