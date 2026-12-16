@@ -17,7 +17,7 @@ export const palettes: Record<Grade, Palette> = {
     RARE: { label: '희귀', accent: '#528bcb', light: '#A6DCE4', intensity: 0.35, ink: '#345d8b', cornerWidth: 29 },
     HEROIC: { label: '영웅', accent: '#a06cd5', light: '#D8B1D9', intensity: 0.38, ink: '#69438b', cornerWidth: 32 },
     SUPREME: { label: '최고 행운', accent: '#ce4259', light: '#F2D4A1', intensity: 0.42, ink: '#a02f3b', cornerWidth: 42 },
-    LEGENDARY: { label: '전설', accent: '#c99d42', light: '#FFF0C8', intensity: 0.48, ink: '#775815', cornerWidth: 54 },
+    LEGENDARY: { label: '전설', accent: '#C6A66A', light: '#FFFAEF', intensity: 0.36, ink: '#735A36', cornerWidth: 54 },
     HIDDEN: { label: '히든', accent: '#9476bb', light: '#C1ABE2', intensity: 0.54, ink: '#e0caff' },
 };
 
@@ -35,8 +35,8 @@ export const ballCenters = [
     [53.1, 226.56], [177, 226.56], [300.9, 226.56],
 ];
 
-export const paper = '#f7f6f4';
-export const night = '#15111e';
+export const paper = '#fcfbfa';
+export const night = '#1e1929';
 // Both views cut the same face-on disc (radius 165). Only the result projects it onto the floor.
 export const breach = 'M-54 190L-39 144 -20 135 -28 119 -9 108 -14 94 14 76 9 61 36 43 31 28 64 14 57 3 93-19 109-12 138-38 146-32 200-64V200H-54Z';
 export const fissures = [

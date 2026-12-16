@@ -16,7 +16,7 @@ export default function LoadingPage() {
     const router = useRouter();
     const [skipped, setSkipped] = useState(false);
     const [sequenceDone, setSequenceDone] = useState(false);
-    const [failed, setFailed] = useState(false);
+    const [failure, setFailure] = useState('');
     const [attempt, setAttempt] = useState(0);
     const leaving = useRef(false);
     const cleanup = useRef<number | undefined>(undefined);
@@ -54,8 +54,12 @@ export default function LoadingPage() {
             if (!draw) return;
             const outcome = await draw.response;
             if (!here || draw !== getActiveDraw()) return;
-            if (!outcome) {
-                setFailed(true);
+            if (!outcome || outcome === 'duplicate') {
+                setFailure(outcome === 'duplicate' ? '이미 처리된 요청이에요. 다시 시도하면 새로 생성해요.' : '행운을 불러오지 못했어요.');
+                return;
+            }
+            if ('retryAfter' in outcome) {
+                setFailure('요청이 많아요. ' + outcome.retryAfter + '초 후 다시 시도해 주세요.');
                 return;
             }
             if (!skipped && !sequenceDone) return;
@@ -74,7 +78,7 @@ export default function LoadingPage() {
         const draw = getActiveDraw();
         if (!draw) return;
         startFortuneDraw(draw.selection);
-        setFailed(false);
+        setFailure('');
         setSkipped(false);
         setSequenceDone(false);
         setAttempt(value => value + 1);
@@ -92,7 +96,7 @@ export default function LoadingPage() {
                     </div>
                     <Image src="/alien.png" alt="외계인" width={136} height={136} priority className={styles.alien} />
                 </div>
-                <p className={styles.caption} role="status">{failed ? '행운을 불러오지 못했어요.' :
+                <p className={styles.caption} role="status">{failure ? failure :
                     waiting ? '결과를 기다리고 있어요…' : <>
                         <span className={styles.accessibleCaption}>{loadingCaption}</span>
                         <span aria-hidden="true" className={styles.typing}>
@@ -102,7 +106,7 @@ export default function LoadingPage() {
                         </span>
                     </>}</p>
                 <div className={styles.controls}>
-                    {failed ? <>
+                    {failure ? <>
                         <button onClick={retry}>다시 시도</button>
                         <button onClick={() => transitionToPage(() => router.replace('/'))}>처음으로</button>
                     </> : <button disabled={waiting} onClick={() => setSkipped(true)}>{waiting ? '응답 대기 중' : '스킵'}</button>}

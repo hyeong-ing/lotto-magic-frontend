@@ -118,7 +118,7 @@ export async function saveResultImage(scene: SVGSVGElement, result: FortuneResul
     ctx.fillText('LottoMagic', 270, 44);
     ctx.beginPath();
     ctx.roundRect(31, boxTop, 478, boxHeight, result.grade === 'HIDDEN' ? 11 : 18);
-    ctx.fillStyle = dark ? '#292334' : palette.accent + '13';
+    ctx.fillStyle = dark ? '#292334' : result.grade === 'LEGENDARY' ? '#fffcf4' : palette.accent + '13';
     ctx.fill();
     ctx.strokeStyle = palette.accent;
     ctx.lineWidth = palette.cornerWidth && palette.cornerWidth >= 32 ? 2.1 : 1.4;

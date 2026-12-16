@@ -18,6 +18,13 @@
     --light: #ce4259;
     --aura: #9c2142;
 }
+.stage[data-reveal="LEGENDARY"] {
+    --light: #e8cf91;
+    --aura: #726044;
+}
+.stage[data-reveal="LEGENDARY"] .core {
+    background: radial-gradient(closest-side, #fffdf5, #fffaef85 10%, transparent 48%);
+}
 .stage[data-reveal="HIDDEN"] {
     --night: #292334;
     --light: #c6ccf3;
@@ -63,7 +70,7 @@
     height: 85dvh;
     top: 0;
     margin-top: 0;
-    background: radial-gradient(ellipse 50% 95% at 50% 0%, #fff0c8ba, #ffdc8161 48%, transparent);
+    background: radial-gradient(ellipse 50% 95% at 50% 0%, #fffaefaa, #e8cf914d 48%, transparent);
     transform-origin: top center;
 }
 .bolt {
@@ -96,7 +103,7 @@
 .prize i {
     position: absolute;
     inset: 0;
-    background: radial-gradient(closest-side, #fff, #fffaab 18%, transparent) 50% 0 / 20% 20% no-repeat;
+    background: radial-gradient(closest-side, #fff, #fffdf5 18%, transparent) 50% 0 / 20% 20% no-repeat;
 }
 .prize i::before {
     content: '';

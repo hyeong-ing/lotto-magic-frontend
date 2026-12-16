@@ -12,6 +12,33 @@ import { readCollection, resetCollection, subscribeCollection } from '@/lib/fort
 import CollectionDialog from './CollectionDialog';
 import styles from './CollectionPage.module.css';
 
+function SecretLetter({ title, text }: { title: string; text: string }) {
+    const [open, setOpen] = useState(false);
+    return (
+        <button type="button" className={styles.secret} aria-expanded={open}
+            aria-label={open ? undefined : '봉인된 비밀 편지 열기'}
+            onPointerEnter={event => {
+                if (event.pointerType === 'mouse') setOpen(true);
+            }}
+            onPointerLeave={event => {
+                if (event.pointerType === 'mouse') setOpen(false);
+            }}
+            onClick={() => setOpen(value => !value)}
+            onBlur={() => setOpen(false)}>
+            <span className={styles.cover} aria-hidden="true">
+                <span className={styles.envelope}>
+                    <Image src="/fortune/hidden-envelope.webp" alt="" width={1635} height={962} unoptimized />
+                </span>
+                <span className={styles.invitation}>봉인된 편지<small>편지 열기  ›</small></span>
+            </span>
+            <span className={styles.paper} aria-hidden={!open}>
+                <strong>{title}</strong>
+                <span>{text}</span>
+            </span>
+        </button>
+    );
+}
+
 const themeNames: Record<ThemeId, string> = {
     space: '우주', luck: '행운', animal: '동물', love: '사랑', daily: '일상', nature: '자연',
 };
@@ -137,7 +164,7 @@ export default function CollectionPage({ returnHref }: { returnHref: string }) {
                                         </div>
                                     ))}
                                 </div>
-                                {hidden ? <section className={styles.secret}><h2>{hidden.title}</h2><p>{hidden.text}</p></section> :
+                                {hidden ? <SecretLetter title={hidden.title} text={hidden.text} /> :
                                     <p className={styles.question}>?</p>}
                             </>}
                         </motion.div>
@@ -154,7 +181,10 @@ export default function CollectionPage({ returnHref }: { returnHref: string }) {
                     <p className={styles.detailText}>{legendMessages[selectedBadge].text}</p>
                 </> : <>
                     <h2 id="collection-dialog-title" className={styles.resetTitle}>도감 기록을 지울까요?</h2>
-                    <p>이 브라우저에 모은 메시지와 뱃지가 모두 사라져요. 한 번 지우면 되돌릴 수 없어요.</p>
+                    <p className={styles.resetText}>
+                        이 브라우저에 모은 메시지와 뱃지가 모두 사라져요.<br />
+                        한 번 지우면 되돌릴 수 없어요.
+                    </p>
                     <div className={styles.actions}><button type="button" onClick={close}>취소</button>
                         <button type="button" onClick={() => void handleReset(close)}>기록 지우기</button></div>
                 </>}</CollectionDialog>}

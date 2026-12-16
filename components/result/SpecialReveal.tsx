@@ -118,7 +118,7 @@ function Crown() {
 
 function Ornaments({ badge }: { badge: NonNullable<FortuneResult['badgeId']> }) {
     const theme = badge.slice('legend-'.length);
-    const glints = ['#fff0c8', '#f9d994', '#ffefb2'];
+    const glints = ['#fffaef', '#e8cf91', '#fffdf5'];
     const tones = theme === 'nature' ? ['#ffcccf', '#d9eda3', '#ffb072', '#e2faff']
         : theme === 'love' ? ['#ffd5db', '#ffa0b5'] : glints;
     return <g data-ornaments="">

@@ -1,6 +1,6 @@
 import { mutationOptions, queryOptions } from '@tanstack/react-query';
 import { z } from 'zod';
-import { fetchLottoJson } from './fetchLottoJson.ts';
+import { fetchLottoJson, TooManyRequests } from './fetchLottoJson.ts';
 
 export const ThemeIdSchema = z.enum(['space', 'luck', 'animal', 'love', 'daily', 'nature']);
 export type ThemeId = z.infer<typeof ThemeIdSchema>;
@@ -68,16 +68,6 @@ export async function getFortuneOptions(signal?: AbortSignal) {
     return FortuneOptionsSchema.parse(data);
 }
 
-export async function drawFortune(requestBody: FortuneRequest): Promise<FortuneResult> {
-    const selection = FortuneRequestSchema.parse(requestBody);
-    const data = await fetchLottoJson('/api/v2/lotto/draw', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(selection),
-    });
-    return parseDrawResult(data, selection);
-}
-
 export function parseDrawResult(data: unknown, selection: FortuneRequest) {
     const result = FortuneResultSchema.parse(data);
     if (result.selectedElementIds.some((id, index) => id !== selection.selectedElementIds[index])) {
@@ -88,6 +78,7 @@ export function parseDrawResult(data: unknown, selection: FortuneRequest) {
 
 export const fortuneOptionsQuery = queryOptions({
     queryKey: ['lotto-v2', 'options'],
+    retry: (failures, error) => !(error instanceof TooManyRequests) && failures < 1,
     queryFn: ({ signal }) => getFortuneOptions(signal),
 });
 

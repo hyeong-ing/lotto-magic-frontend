@@ -5,13 +5,16 @@ import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 import { ZodError } from 'zod';
 
-process.env.NEXT_PUBLIC_API_BASE_URL = 'http://lottomagic.test';
+process.env.NEXT_PUBLIC_API_BASE_URL = 'https://lottomagic.test';
+process.env.LOTTO_API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 const {
-    drawFortune, createFortuneDrawMutation, fortuneOptionsQuery, getFortuneOptions,
+    createFortuneDrawMutation, fortuneOptionsQuery, getFortuneOptions,
     FortuneOptionsSchema, FortuneRequestSchema, FortuneResultSchema, ThemeIdSchema,
 } = await import('../lib/api/fortuneApi.ts');
 const { canDrawFortune, selectTheme, toggleFortuneElement } = await import('../lib/fortuneSelection.ts');
 
+process.env.LOTTO_SERVICE_SECRET = crypto.randomUUID();
+const { drawFortune } = await import('../lib/serviceAuth.server.ts');
 const endpoint = process.env.NEXT_PUBLIC_API_BASE_URL + '/api/v2/lotto';
 const selection = { selectedElementIds: ['space-03', 'animal-01', 'luck-02'] };
 const result = {

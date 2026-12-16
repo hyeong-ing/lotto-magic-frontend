@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import PageLink from '@/components/common/PageLink';
 import CollectionDialog from '@/components/collection/CollectionDialog';
 import styles from './FortuneHome.module.css';
 
@@ -80,7 +81,13 @@ export function HomeHelp() {
 
     return (
         <footer className={styles.footer}>
-            <button className={styles.contact} type="button" onClick={() => setPanel('contact')}>문의하기</button>
+            <nav className={styles.links} aria-label="개인정보와 문의">
+                {process.env.LOTTO_PRIVACY_REVIEW && <>
+                    <PageLink href="/privacy" prefetch={false}>개인정보 처리방침</PageLink>
+                    <PageLink href="/privacy#storage" prefetch={false}>쿠키 및 저장소</PageLink>
+                </>}
+                <button className={styles.contact} type="button" onClick={() => setPanel('contact')}>문의하기</button>
+            </nav>
             {panel && <CollectionDialog onClose={() => {
                 if (panel === 'notice') dismissed = true;
                 setPanel(null);

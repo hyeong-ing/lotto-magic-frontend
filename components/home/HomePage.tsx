@@ -5,8 +5,10 @@ import { useRouter } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 
 import { UsageGuide, HomeHelp } from './HomeHelp';
+import { TodayVisitors } from '@/components/common/PageStats';
 import BrandHeader from '@/components/common/BrandHeader';
 import PageLink, { transitionToPage } from '@/components/common/PageLink';
+import { TooManyRequests } from '@/lib/api/fetchLottoJson';
 import { fortuneOptionsQuery, type ThemeId } from '@/lib/api/fortuneApi';
 import { startFortuneDraw } from '@/lib/fortuneFlow';
 import { canDrawFortune, selectTheme, toggleFortuneElement, type FortuneSelection } from '@/lib/fortuneSelection';
@@ -15,7 +17,7 @@ import styles from './FortuneHome.module.css';
 
 export default function HomePage() {
     const router = useRouter();
-    const { data, isError, isFetching, refetch } = useQuery(fortuneOptionsQuery);
+    const { data, error, isError, isFetching, refetch } = useQuery(fortuneOptionsQuery);
     const [selection, setSelection] = useState<FortuneSelection>(() => ({
         browsingThemeId: readLastTheme(),
         selectedElementIds: [],
@@ -60,7 +62,7 @@ export default function HomePage() {
             <div className={styles.shell}>
                 <BrandHeader />
                 <div className={styles.meta}>
-                    <span>오늘의 이용자 <span role="img" aria-label="집계 준비 중">—</span></span>
+                    <TodayVisitors />
                     <PageLink className={styles.book} href="/collection" aria-disabled={isLeaving}
                         tabIndex={isLeaving ? -1 : undefined}
                         onClick={(event) => { if (isLeaving) event.preventDefault(); }}>
@@ -104,7 +106,7 @@ export default function HomePage() {
                         <div className={styles.catalogStatus}>
                             {isError && !isFetching ? (
                                 <>
-                                    <p role="alert">선택 요소를 불러오지 못했어요.</p>
+                                    <p role="alert">{error instanceof TooManyRequests ? error.message : '선택 요소를 불러오지 못했어요.'}</p>
                                     <button type="button" onClick={() => void refetch()}>다시 불러오기</button>
                                 </>
                             ) : <p role="status">선택 요소를 불러오는 중…</p>}

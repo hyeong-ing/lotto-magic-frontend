@@ -64,12 +64,17 @@ function Atmosphere({ grade, badgeId }: FortuneResult) {
     const theme = badgeId?.slice(7) ?? '';
     const hidden = grade === 'HIDDEN';
     const gold = grade === 'LEGENDARY';
+    const space = gold && theme === 'space';
     const ruby = grade === 'SUPREME';
     const hero = grade === 'HEROIC';
     const green = grade === 'ADVANCED';
     const tint = theme === 'love' ? '#dd8694' : gold || ruby ? '#d39a34' : accent;
     return <g aria-hidden="true">
         <defs>
+            {space && <linearGradient id="starlight" x2=".4" y2="1">
+                <stop stopColor="#e8cf91" /><stop offset=".42" stopColor="#fffdf5" />
+                <stop offset=".6" stopColor="#e8cf91" /><stop offset="1" stopColor="#bc9450" />
+            </linearGradient>}
             <radialGradient id="aura">
                 <stop stopColor={light} stopOpacity={intensity * 1.8} />
                 <stop offset=".54" stopColor={accent} stopOpacity={intensity * .63} />
@@ -91,9 +96,9 @@ function Atmosphere({ grade, badgeId }: FortuneResult) {
                 </mask>
             </>}
         </defs>
-        <g mask={hidden ? 'url(#aura-cut)' : undefined} opacity={hidden ? .87 : 1}>
-            <ellipse fill="url(#aura)" opacity={hidden ? .74 : 1} cx="177" cy={hidden ? 202 : 173} rx="177" ry="167" />
-            <ellipse fill="url(#aura)" cx="177" cy="249" rx="177" ry="86" />
+        <g mask={hidden ? 'url(#aura-cut)' : undefined} opacity={hidden ? .74 : .65}>
+            <ellipse fill="url(#aura)" opacity={hidden ? .74 : 1} cx="177" cy={hidden ? 202 : 173} rx={gold ? 142 : 177} ry={gold ? 131 : 167} />
+            <ellipse fill="url(#aura)" cx="177" cy="249" rx={gold ? 158 : 177} ry={gold ? 66 : 86} />
             {hidden && <ellipse className={styles.fog} fill="url(#aura)" cx="177" cy="218" rx="168" ry="125" opacity=".72" />}
         </g>
         {grade === 'RARE' && [0, 1].map(i => <g key={i} transform={i ? 'translate(354 48) scale(-1 1)' : undefined}>
@@ -105,15 +110,20 @@ function Atmosphere({ grade, badgeId }: FortuneResult) {
             <g key={x} transform={`translate(${x} ${y}) rotate(${i * 47})`}>
                 <g className={styles.twinkle} style={{ animationDelay: -i * .7 + 's' }}>
                     <circle r="12" fill="url(#spark)" />
-                    <path d={motif(green ? 'nature' : theme, green ? 1 : i)} fill={tint} stroke={tint}
-                        strokeWidth=".85" opacity=".8" transform={gold ? undefined : 'scale(.78)'} />
+                    {space ? <g className={styles.spaceStar} style={{ animationDelay: -i * .81 + 's' }}>
+                        <path fill="url(#starlight)" stroke="#ce9b42" strokeWidth=".85"
+                            opacity={.76 + (i % 4) * .08} transform={`scale(${.79 + i % 3 * .13})`}
+                            d="M-1-9Q0-11 1-9L3-3.6Q11-4 10-2L5 2Q8 11 5 8L0 5-5 8Q-7 9-5 2L-10-2Q-11-4-3-3.5Z" />
+                    </g> : <path d={motif(green ? 'nature' : theme, green ? 1 : i)} fill={tint} stroke={tint}
+                        strokeWidth=".85" opacity=".8" transform={gold ? undefined : 'scale(.78)'} />}
+                    {gold && !space && <circle r="1.15" fill="#fffdf5" />}
                 </g>
             </g>)}
         {Array.from({ length: hidden ? 0 : gold || ruby ? 24 : green ? 12 : hero ? 3 : 6 }, (_, i) =>
             <g key={i} transform={`translate(${24 + (i * 83) % 306} ${36 + (i * 47) % 225})`}>
                 <g className={styles.grain} style={{ animationDelay: -i * .83 + 's', '--spread': (i % 2 ? 1 : -1) * (10 + i % 25) + 'px' } as CSSProperties}>
                     {green && <circle r="9" fill="url(#spark)" />}
-                    <circle r={i % 3 * .45 + 1} fill={green ? '#faff90' : ruby || gold ? '#dfad4f' : accent} opacity=".85" />
+                    <circle r={i % 3 * .45 + 1} fill={green ? '#faff90' : gold ? '#e8cf91' : ruby ? '#dfad4f' : accent} opacity=".85" />
                 </g>
             </g>)}
     </g>;

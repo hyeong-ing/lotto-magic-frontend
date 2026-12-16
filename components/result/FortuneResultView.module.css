@@ -1,7 +1,7 @@
 .page {
     min-height: 100dvh;
     color: #37323b;
-    padding: 15px 16px max(32px, env(safe-area-inset-bottom));
+    padding: 15px 16px env(safe-area-inset-bottom, 0px);
 }
 .sheet {
     width: min(100%, 358px);
@@ -59,7 +59,7 @@
 .registration[data-failed="true"] { color: #98343d; }
 .mainLinks, .tools { display: grid; }
 .mainLinks { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
-.tools { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 7px; }
+.tools { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 14px; }
 .mainLinks a, .tools :is(a, button) {
     display: grid;
     place-items: center;
@@ -137,7 +137,7 @@
 }
 
 .sheet[data-grade="LEGENDARY"] .card {
-    background: linear-gradient(125deg, #fffdf6, #fff3d5 52%, #fffdf7);
+    background: #fffcf4;
     box-shadow: inset 0 0 0 4px #fffbef, inset 0 0 0 5px #dbbc725e, 0 6px 24px #b68e2817;
 }
 .sheet[data-grade="LEGENDARY"] .score::after {
@@ -145,7 +145,7 @@
     position: absolute;
     margin: -26px 0 0 32px;
     font-size: 14px;
-    color: #c99529;
+    color: #bd9852;
 }
 .sheet[data-grade="HIDDEN"] .card {
     background: linear-gradient(140deg, #292334, #21192d 65%, #342644);
@@ -159,6 +159,7 @@
 .sheet[data-grade="HIDDEN"] header { filter: brightness(1.7) saturate(.65); }
 .strike { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
+    .spaceStar { animation: float-star 3.2s ease-in-out infinite alternate; }
     .twinkle, .grain { animation: shimmer 3.7s ease-in-out infinite; }
     .wave { animation: tide 5.6s ease-in-out infinite alternate; }
     .fog { transform-box: fill-box; transform-origin: center; animation: inward 5s ease-in infinite; }
@@ -171,6 +172,7 @@
     .sheet[data-grade="SUPREME"] .symbol { animation: polish 5s ease-in-out infinite; }
     .sheet[data-grade="SUPREME"] .grain { animation: rise 4.8s ease-out infinite; }
 }
+@keyframes float-star { from { transform: translateY(-1.5px); } to { transform: translateY(1.5px); } }
 @keyframes shimmer { 0%,100% { opacity: .32; } 50% { opacity: 1; } }
 @keyframes polish { 0%,44%,68%,100% { filter: brightness(1); } 54% { filter: brightness(1.4) drop-shadow(0 0 3px #eebc70); } }
 @keyframes tide { from { transform: translateY(-12px); opacity: .4; } to { transform: translateY(16px); opacity: .88; } }

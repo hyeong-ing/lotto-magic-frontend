@@ -9,7 +9,7 @@ async function dust(element: HTMLElement, grade: Grade) {
     await particlesReady;
     if (!element.isConnected) return;
     const gold = grade === 'LEGENDARY';
-    const colors = gold ? ['#fff0c8', '#c99d42'] : grade === 'HIDDEN' ? ['#959aff', '#dbb6ff'] : ['#ce4259', '#f2d4a1'];
+    const colors = gold ? ['#fffdf5', '#e8cf91'] : grade === 'HIDDEN' ? ['#959aff', '#dbb6ff'] : ['#ce4259', '#f2d4a1'];
     return tsParticles.load({
         element,
         options: {
@@ -73,9 +73,9 @@ function summon(t: Timeline) {
         .to('[data-mote]', { y: 40, rotation: 25, opacity: 0, duration: 1.38, stagger: .055 }, 4.12)
         .to('[data-ornaments]', { opacity: 0, duration: .88 }, 5.1)
         .to('[data-stars]', { ...center, scale: 1.5, rotation: 34, duration: 1.12 }, 1.93);
-    t.fromTo('[data-prize]', { filter: 'brightness(0.12) drop-shadow(0 0 9px #ffda79)' },
-            { filter: 'brightness(1.22) drop-shadow(0 0 16px #ffda79)', duration: .23 }, 1.98)
-        .to('[data-prize]', { filter: 'brightness(1) drop-shadow(0 0 8px #ffda79)', duration: .23 }, 2.21)
+    t.fromTo('[data-prize]', { filter: 'brightness(0.12) drop-shadow(0 0 9px #e8cf91)' },
+            { filter: 'brightness(1.22) drop-shadow(0 0 16px #e8cf91)', duration: .23 }, 1.98)
+        .to('[data-prize]', { filter: 'brightness(1) drop-shadow(0 0 8px #e8cf91)', duration: .23 }, 2.21)
         .fromTo('[data-glint]', { rotation: -90, opacity: 0 }, { rotation: 235, opacity: 1, duration: .67 }, 1.98)
         .to('[data-glint]', { opacity: 0, duration: .14 }, 2.65);
     t.from('[data-caption]', { y: 18, opacity: 0, duration: .45 }, 2.54);

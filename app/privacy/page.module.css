@@ -1,0 +1,28 @@
+.policy {
+    max-width: 620px;
+    margin-inline: auto;
+    padding: 16px 20px 44px;
+    color: #39313f;
+    font: 20px/1.55 var(--font-manse);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+.policy h1, .policy h2, .policy a, .review {
+    font-family: var(--font-dahyeon);
+    color: #514681;
+    font-weight: 400;
+}
+.policy h1 { margin-top: 12px; font-size: 32px; }
+.policy h2 {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid #d5cedd;
+    font-size: 24px;
+    scroll-margin-top: 12px;
+}
+.policy p, .policy ul { margin-block: 10px; }
+.policy ul { padding-inline-start: 1.2em; }
+.policy li + li { margin-top: 6px; }
+.policy a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+.policy strong { color: #514681; }
+.review { font-size: 18px; }

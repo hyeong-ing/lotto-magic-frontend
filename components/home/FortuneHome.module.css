@@ -281,6 +281,13 @@
 .copy { display: grid; align-items: center; overflow: hidden; text-wrap: balance; }
 .copy p { grid-area: 1 / 1; white-space: pre-line;}
 .copy p[aria-hidden="true"] { visibility: hidden; }
+@media (scripting: none) {
+    /* 모션 초기값이 그대로 남는 환경에서도 첫 안내를 표시한다. */
+    .copy p[aria-hidden="false"] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
 .guide button, .contact, .help button {
     cursor: pointer;
     border: none;
@@ -307,7 +314,24 @@
     font-size: 17px;
     text-align: center;
 }
-.contact { padding: 0 16px; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    column-gap: 4px;
+}
+.links a, .contact {
+    display: inline-flex;
+    align-items: center;
+    padding-inline: 6px;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.links a:first-child { color: #514681; }
+.links .contact:only-child { padding-inline: 16px; }
 .help { text-align: left; word-break: keep-all; line-height: 1.4; }
 .help h2 { margin: 0 20px 12px 0; font-size: 23px; font-weight: 500; color: #514681; }
 .help p { margin: 10px 0; }
@@ -331,7 +355,7 @@
 }
 .help a { margin-top: 18px; }
 @media (hover: hover) and (pointer: fine) {
-    .guide button:hover, .contact:hover, .help button:first-child:hover { background: #e9e3f3; }
+    .guide button:hover, .links a:hover, .contact:hover, .help button:first-child:hover { background: #e9e3f3; }
     .help a:hover, .help button:last-child:hover { background: #473575; }
 }
 

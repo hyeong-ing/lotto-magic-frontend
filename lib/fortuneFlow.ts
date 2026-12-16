@@ -7,10 +7,15 @@ async function requestDraw(selection: FortuneRequest, signal: AbortSignal) {
     try {
         const response = await fetch('/api/fortune/draw', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', 'X-Request-Id': crypto.randomUUID?.() ?? '' },
             body: JSON.stringify(selection),
             signal,
         });
+        if (response.status === 429) {
+            const seconds = Number(response.headers.get('Retry-After'));
+            return { retryAfter: Number.isInteger(seconds) && seconds > 0 && seconds <= 60 ? seconds : 60 };
+        }
+        if (response.status === 409) return 'duplicate' as const;
         if (!response.ok) throw new Error();
         const payload = await response.json();
         const result = parseDrawResult(payload.result, selection);
@@ -63,7 +68,7 @@ export function discardDraw(draw: Draw) {
     }
 }
 
-export function finishDraw(draw: Draw, outcome: NonNullable<Awaited<Draw['response']>>) {
+export function finishDraw(draw: Draw, outcome: Extract<Awaited<Draw['response']>, { result: FortuneResult }>) {
     // Strict Mode와 빠른 전환도 한 추첨을 두 번 등록하지 않는다.
     draw.saved ??= (async () => {
         const status = await recordFortune(outcome.result, outcome.message);

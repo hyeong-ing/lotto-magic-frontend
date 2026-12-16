@@ -44,7 +44,7 @@ const flows = {
     RARE:      { colors: ['#528BCB', '#569FD8', '#65C5DB', '#91D5E5', '#BADCEB'], fill: '#E0EAF6', duration: 5.4, glow: .88, lag: 1.12 },
     HEROIC:    { colors: ['#A06CD5', '#AE7BE0', '#C67BC8', '#CBABE9', '#DDD0FA'], fill: '#EDE1F6', duration: 5.5, glow: .97, lag: 1.21 },
     SUPREME:   { colors: ['#B9234C', '#E13E65', '#F17D96', '#F69C85', '#F4D39B'], fill: '#F9DFDF', duration: 5.6, glow: 1, lag: 1 },
-    LEGENDARY: { colors: ['#C89A37', '#D9AC49', '#E8BC70', '#F5D995', '#FFF0BD'], fill: '#F7EAC5', duration: 5.8, glow: 1.1, lag: 1.32 },
+    LEGENDARY: { colors: ['#C6A66A', '#CEAC70', '#E8CF91', '#F6E5B8', '#FFFDF5'], fill: '#FFF5DA', duration: 5.8, glow: .78, lag: 1.32 },
     HIDDEN:    { colors: ['#785299', '#9767C1', '#B289E5', '#A98AE4', '#D3B9F5'], fill: '#30253f', duration: 6, glow: .84, lag: 1.42 },
 };
 
@@ -128,7 +128,7 @@ export default function FortuneCircle({ grade }: { grade: Grade }) {
             {lights.map(({ id, width }) => (
                 <radialGradient key={id} id={'fortune-' + id} data-orbit="" gradientUnits="userSpaceOnUse"
                     cx="0" cy="0" r={width} gradientTransform="translate(300 94) scale(1 .37)">
-                    {id === 'marks' && <stop stopColor={highlight} />}
+                    {(id === 'marks' || (grade === 'LEGENDARY' && id === 'rim')) && <stop stopColor={highlight} />}
                     <stop offset=".16" stopColor={bright} />
                     <stop offset=".44" stopColor={mid} />
                     <stop offset=".74" stopColor={warm} />
