@@ -5,16 +5,8 @@ import { artPath, ballCenters, night, paper, palettes, symbolPath } from './resu
 const handFont = 'YoonChoWooSan, "Apple SD Gothic Neo", sans-serif';
 const scoreFont = 'OngleipParkDahyeon, "Apple SD Gothic Neo", sans-serif';
 
-function publicSiteHost() {
-    const defaultHost = 'lotto-magic-frontend.vercel.app';
-    try {
-        const site = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? '');
-        if (['localhost', '127.0.0.1', '0.0.0.0', '[::1]'].includes(site.hostname)) return defaultHost;
-        return site.host || defaultHost;
-    } catch {
-        return defaultHost;
-    }
-}
+const home = process.env.LOTTO_PUBLIC_HOME;
+const siteLabel = home ? new URL(home).host : 'LottoMagic';
 
 async function loadImage(url: string) {
     const img = new Image();
@@ -155,7 +147,7 @@ export async function saveResultImage(scene: SVGSVGElement, result: FortuneResul
     await paintScene(ctx, scene, result, sceneTop);
     ctx.font = '15px ' + handFont;
     ctx.fillStyle = dark ? palette.light : '#58576a';
-    ctx.fillText(publicSiteHost(), 270, 619 + extra);
+    ctx.fillText(siteLabel, 270, 619 + extra);
     ctx.font = '14px ' + handFont;
     ctx.fillText('행운 점수는 실제 로또 당첨 확률과 무관합니다.', 270, 648 + extra);
 
