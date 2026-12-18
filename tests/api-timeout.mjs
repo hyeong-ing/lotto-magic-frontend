@@ -4,7 +4,9 @@ import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
+import catalog from '../mocks/fortuneCatalog.json' with { type: 'json' };
 
+const selectedElementIds = catalog.themes.find(theme => theme.id === 'base').elements.slice(0, 3).map(item => item.id);
 const calls = [];
 const closed = [];
 const slow = createServer((req, res) => {
@@ -26,17 +28,15 @@ try {
     assert.equal(child.exitCode, null);
     const origin = 'http://127.0.0.1:14774';
     const view = '/api/stats/view';
-    const first = await fetch(origin + view, { method: 'POST', headers: { origin } });
-    const cookie = first.headers.get('set-cookie')?.split(';')[0];
-    assert.ok(cookie);
     const start = performance.now();
     await Promise.all(['/api/fortune/draw', '/api/v2/lotto/options', view].map(async path => {
         const response = await fetch(origin + path, {
             method: path.endsWith('options') ? 'GET' : 'POST',
-            headers: { origin, cookie, 'Content-Type': 'application/json', 'X-Request-Id': randomUUID() },
-            body: path.endsWith('draw') ? JSON.stringify({ selectedElementIds: ['space-01','space-02','space-03'] }) : undefined,
+            headers: { origin, 'Content-Type': 'application/json', 'X-Request-Id': randomUUID() },
+            body: path.endsWith('draw') ? JSON.stringify({ selectedElementIds }) : undefined,
             signal: AbortSignal.timeout(15000),
         });
+        assert.equal(response.headers.get('set-cookie'), null);
         const elapsed = Math.round(performance.now() - start);
         console.log(path, response.status, elapsed);
         assert.equal(response.status, path === view ? 200 : 503);

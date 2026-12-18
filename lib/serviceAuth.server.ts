@@ -5,7 +5,7 @@ import { FortuneRequestSchema, parseDrawResult, type FortuneRequest } from './ap
 
 type ServicePath = '/api/v2/lotto/options' | '/api/v2/lotto/draw' | '/api/v2/stats/view';
 
-// 통계 쿠키와 무관하게 Next가 실제로 전송하는 요청에 서명한다.
+// 통계 활성화 여부와 무관하게 Next가 실제로 전송하는 요청에 서명한다.
 export function serviceHeaders(method: string, path: ServicePath, body: string) {
     const key = process.env.LOTTO_SERVICE_SECRET;
     if (!key || !/^[!-~]{32,128}$/.test(key) || key === process.env.LOTTO_STATS_SECRET) {

@@ -191,3 +191,16 @@ const result = LottoDrawResponseSchema.parse(JSON.parse(savedResult));
 ## V2 개발
 
 [개발 및 검증 안내](V2.md) · 작업 브랜치는 `develop`입니다. 운영 반영은 출시 승인 후 진행합니다.
+
+## V2 자체 호스팅 글꼴
+
+[글꼴 출처 및 준비 방법](public/fonts/NOTICE.txt)에 있는 공식 사이트에서 만세체와 박다현체의 원본 TTF를 내려받아 저장소 밖에 보관합니다. 저장소 루트에서 만세체, 박다현체 순서로 실행합니다.
+
+```sh
+node scripts/fonts.cjs "/경로/만세.ttf" "/경로/박다현.ttf"
+npm run build
+```
+
+이 명령은 원본 SHA-256을 확인하고 `public/fonts`에 전송용 Brotli 파일 두 개를 만듭니다. Git에는 안내문만 포함합니다. Vercel CLI에 전달하는 준비 폴더에는 검증한 전송용 파일을 포함하세요. 글꼴이 없는 Git 체크아웃의 프로덕션 빌드는 준비 방법을 안내하며 중단됩니다.
+
+V2 서비스 및 개인정보 문의는 [lottomagic.contact@gmail.com](mailto:lottomagic.contact@gmail.com)으로 보내 주세요.

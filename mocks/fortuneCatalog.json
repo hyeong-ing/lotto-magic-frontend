@@ -1,6 +1,112 @@
 {
   "themes": [
     {
+      "id": "base",
+      "name": "기본",
+      "elements": [
+        {
+          "id": "base-01",
+          "name": "조상님의 도움",
+          "emoji": "💀"
+        },
+        {
+          "id": "base-02",
+          "name": "개쩌는 꿈",
+          "emoji": "🛌"
+        },
+        {
+          "id": "base-03",
+          "name": "나의 직감",
+          "emoji": "🫵"
+        },
+        {
+          "id": "base-04",
+          "name": "외계인의 텔레파시",
+          "emoji": "📡"
+        },
+        {
+          "id": "base-05",
+          "name": "내 인생 수직 상승",
+          "emoji": "🛗"
+        },
+        {
+          "id": "base-06",
+          "name": "내 집 마련",
+          "emoji": "🏘️"
+        },
+        {
+          "id": "base-07",
+          "name": "다이아 광산 주인",
+          "emoji": "🙏🏼"
+        },
+        {
+          "id": "base-08",
+          "name": "퇴사각...",
+          "emoji": "📄"
+        },
+        {
+          "id": "base-09",
+          "name": "제왕의 자리",
+          "emoji": "🤴🏼"
+        },
+        {
+          "id": "base-10",
+          "name": "선구안",
+          "emoji": "👁️"
+        },
+        {
+          "id": "base-11",
+          "name": "선물 주떼요",
+          "emoji": "🎅🏼"
+        },
+        {
+          "id": "base-12",
+          "name": "1등이 필요해",
+          "emoji": "🥇"
+        },
+        {
+          "id": "base-13",
+          "name": "어디서 돈 좀 떨어졌으면",
+          "emoji": "💸"
+        },
+        {
+          "id": "base-14",
+          "name": "나의 선견지명",
+          "emoji": "🤷🏼"
+        },
+        {
+          "id": "base-15",
+          "name": "개꿈",
+          "emoji": "🐶"
+        },
+        {
+          "id": "base-16",
+          "name": "이번만 제발",
+          "emoji": "🤞"
+        },
+        {
+          "id": "base-17",
+          "name": "인생 치트키",
+          "emoji": "🕹️"
+        },
+        {
+          "id": "base-18",
+          "name": "어...통장잔고가?",
+          "emoji": "📈"
+        },
+        {
+          "id": "base-19",
+          "name": "미스테리",
+          "emoji": "🗿"
+        },
+        {
+          "id": "base-20",
+          "name": "건물마련",
+          "emoji": "🏢"
+        }
+      ]
+    },
+    {
       "id": "space",
       "name": "우주",
       "elements": [

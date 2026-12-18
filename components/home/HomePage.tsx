@@ -85,7 +85,7 @@ export default function HomePage() {
                                     </button>
                                 ))}
                             </div>
-                            <div key={theme.id} id="fortune-elements" role="tabpanel" aria-labelledby={`theme-${theme.id}`} className={styles.elements}>
+                            <div key={theme.id} id="fortune-elements" role="tabpanel" aria-labelledby={`theme-${theme.id}`} data-theme={theme.id} className={styles.elements}>
                                 {theme.elements.map((item) => {
                                     const order = selection.selectedElementIds.indexOf(item.id);
                                     const selected = order >= 0;

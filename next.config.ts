@@ -1,4 +1,7 @@
 import type { NextConfig } from 'next';
+import { PHASE_PRODUCTION_BUILD } from 'next/constants';
+
+import { verifyFonts } from './scripts/fonts.cjs';
 
 function getPublicHome() {
     // next build는 로컬과 Preview에서도 production 모드로 동작한다.
@@ -33,7 +36,7 @@ function pageHeaders(legacy = false) {
         "script-src 'self' 'unsafe-inline'" + (development ? " 'unsafe-eval'" : ''),
         "script-src-attr 'none'",
         "style-src 'self' 'unsafe-inline'",
-        "font-src 'self' https://cdn.jsdelivr.net/gh/projectnoonnu/",
+        "font-src 'self'",
         "img-src 'self' data: blob:",
         "connect-src 'self'" + (legacyOrigin ? ' ' + legacyOrigin : ''),
     ];
@@ -55,6 +58,15 @@ const nextConfig: NextConfig = {
     async headers() {
         return [
             {
+                // 공식 TTF 원본은 그대로 두고 전송할 때만 Brotli 압축을 적용한다.
+                source: '/fonts/:name.ttf.br',
+                headers: [
+                    { key: 'Content-Type', value: 'font/ttf' },
+                    { key: 'Content-Encoding', value: 'br' },
+                    { key: 'Cache-Control', value: 'public, max-age=86400, no-transform' },
+                ],
+            },
+            {
                 source: '/:path*',
                 headers: [
                     { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -72,4 +84,7 @@ const nextConfig: NextConfig = {
     },
 };
 
-export default nextConfig;
+export default function config(phase: string) {
+    if (phase === PHASE_PRODUCTION_BUILD) verifyFonts();
+    return nextConfig;
+}

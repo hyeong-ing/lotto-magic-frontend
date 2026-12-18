@@ -4,7 +4,7 @@ const base = new URL(process.env.TEST_BASE_URL ?? 'http://127.0.0.1:3000');
 assert.ok(['localhost', '127.0.0.1'].includes(base.hostname));
 const home = process.env.TEST_PUBLIC_HOME;
 const title = '무료 로또 번호 생성기 – 행운의 마법진 · LottoMagic';
-const description = '120개 요소 중 마음에 드는 3개를 골라 무료로 로또 번호를 만들어 보세요. 마법진에서 오늘의 행운 점수를 확인하고 행운 메시지와 전설 뱃지를 모아 보세요.';
+const description = '140개 요소 중 마음에 드는 3개를 골라 무료로 로또 번호를 만들어 보세요. 마법진에서 오늘의 행운 점수를 확인하고 행운 메시지와 전설 뱃지를 모아 보세요.';
 
 async function read(path, status = 200) {
     const response = await fetch(new URL(path, base), { redirect: 'manual' });
@@ -33,7 +33,7 @@ for (const path of ['/', '/collection?from=result', '/result', '/result?temporar
     if (path !== '/') continue;
     const guide = html.match(/<section[^>]*aria-labelledby="guide-title"[^>]*>(.*?)<\/section>/s)?.[1];
     assert.ok(guide);
-    for (const text of ['마음에 드는 요소 3가지', '테마마다 전설의 마법진', '1인 개발 사이트']) {
+    for (const text of ['마음에 드는 요소 3가지', '여섯 전설의 마법진', '1인 개발 사이트']) {
         assert.ok(guide.includes(text));
     }
     assert.equal(current, title);

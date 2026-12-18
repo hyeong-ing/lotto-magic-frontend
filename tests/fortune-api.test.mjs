@@ -33,7 +33,7 @@ before(() => server.listen({ onUnhandledRequest: 'error' }));
 afterEach(() => server.resetHandlers());
 after(() => server.close());
 
-test('options validates six complete distinct catalogs and preserves server order through Query', async () => {
+test('options validates seven complete distinct catalogs and preserves server order through Query', async () => {
     let requests = 0;
     const response = { themes: catalog.themes.toReversed() };
     server.use(http.get(endpoint + '/options', () => {
@@ -45,7 +45,7 @@ test('options validates six complete distinct catalogs and preserves server orde
     assert.deepEqual(a, response);
     assert.deepEqual(a, b);
     assert.equal(requests, 1);
-    assert.equal(a.themes.flatMap((theme) => theme.elements).length, 120);
+    assert.equal(a.themes.flatMap((theme) => theme.elements).length, 140);
     client.clear();
     const invalid = structuredClone(catalog);
     invalid.themes[0].elements[1] = invalid.themes[0].elements[0];
@@ -63,7 +63,7 @@ test('draw preserves element order and accepts only the response for this select
     }));
     assert.deepEqual(await drawFortune({ ...selection, themeId: 'nature' }), result);
     for (const ids of [
-        ['space-01', 'space-02', 'space-16'], ['space-01', 'nature-02', 'space-03'], selection.selectedElementIds,
+        ['base-01', 'base-02', 'base-20'], ['base-03', 'luck-04', 'nature-01'], ['space-01', 'space-02', 'space-16'], ['space-01', 'nature-02', 'space-03'], selection.selectedElementIds,
     ]) assert.deepEqual(FortuneRequestSchema.parse({ selectedElementIds: ids }), { selectedElementIds: ids });
     server.use(http.post(endpoint + '/draw', () =>
         HttpResponse.json({ ...result, selectedElementIds: selection.selectedElementIds.toReversed() })));
@@ -106,6 +106,7 @@ test('all eight grades enforce score bounds, signed-int seed and earned badge fi
         { grade: 'LEGENDARY', score: 100, badgeId: 'legend-other' },
         { grade: 'SUPREME', score: 100, messageSeed: 0 }, { grade: 'HIDDEN', score: 100 },
         { grade: 'SUPREME', score: 100, badgeId: 'legend-space' }, { grade: 'LEGENDARY', score: 100 },
+        { grade: 'LEGENDARY', score: 100, badgeId: 'legend-base' },
         { grade: 'ADVANCED', score: 0, messageSeed: 0 },
     ]) assert.equal(FortuneResultSchema.safeParse({ ...special, ...fields }).success, false);
     for (const fields of [

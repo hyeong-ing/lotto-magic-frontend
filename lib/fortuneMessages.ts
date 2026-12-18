@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { FortuneResult, ThemeId } from './api/fortuneApi.ts';
+import type { FortuneResult, BadgeThemeId } from './api/fortuneApi.ts';
 
 export type FortuneMessage = { id: string; text: string; title?: string; badgeId?: string };
 
@@ -89,7 +89,7 @@ export const legendMessages = {
         id: 'fortune-045', badgeId: 'legend-nature', title: '예시 뱃지',
         text: '예시 메시지',
     },
-} satisfies Record<ThemeId, FortuneMessage>;
+} satisfies Record<BadgeThemeId, FortuneMessage>;
 
 const hiddenMessageId = 'fortune-046';
 const supremeCacheKey = 'lottomagic:v2:supreme:v1';

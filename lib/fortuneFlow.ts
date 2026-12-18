@@ -6,7 +6,7 @@ import { saveFortuneSession } from './fortuneStorage';
 async function requestDraw(selection: FortuneRequest, signal: AbortSignal) {
     try {
         const response = await fetch('/api/fortune/draw', {
-            method: 'POST',
+            method: 'POST', credentials: 'omit',
             headers: { 'Content-Type': 'application/json', 'X-Request-Id': crypto.randomUUID?.() ?? '' },
             body: JSON.stringify(selection),
             signal,

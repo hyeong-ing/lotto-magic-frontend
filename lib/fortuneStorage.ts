@@ -17,9 +17,9 @@ const sessionSchema = z.object({
 export function readLastTheme(): ThemeId {
     try {
         const theme = ThemeIdSchema.safeParse(window.localStorage.getItem(themeKey));
-        return theme.success ? theme.data : 'space';
+        return theme.success ? theme.data : 'base';
     } catch {
-        return 'space';
+        return 'base';
     }
 }
 

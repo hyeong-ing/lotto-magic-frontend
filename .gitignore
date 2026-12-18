@@ -44,3 +44,13 @@ next-env.d.ts
 .idea/
 .lottomagic-private/
 hidden-content.json
+
+# Official font binaries are prepared locally for hosting.
+/public/fonts/*
+!/public/fonts/NOTICE.txt
+*.ttf
+*.ttf.br
+*.otf
+*.woff
+*.woff2
+*.eot

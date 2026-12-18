@@ -20,9 +20,17 @@
     font-size: 24px;
     scroll-margin-top: 12px;
 }
-.policy p, .policy ul { margin-block: 10px; }
-.policy ul { padding-inline-start: 1.2em; }
-.policy li + li { margin-top: 6px; }
+.policy p { margin-block: 10px; }
+.policy table { width: 100%; border-collapse: collapse; }
+.policy th, .policy td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #d5cedd;
+    text-align: left;
+    font-weight: 400;
+}
+.policy thead { background: #ebe6f3; color: #514681; font-family: var(--font-dahyeon); }
+.policy tbody th { width: 36%; color: #514681; }
+.policy td:first-child + td { width: 34%; }
 .policy a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
 .policy strong { color: #514681; }
 .review { font-size: 18px; }

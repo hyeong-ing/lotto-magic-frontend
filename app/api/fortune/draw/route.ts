@@ -16,8 +16,8 @@ export async function POST(request: Request) {
     const selection = await readSelection(request);
     if (selection instanceof Response) return selection;
     try {
-        const headers = await statsHeaders(request, selection.selectedElementIds).catch(() => undefined);
-        const result = await drawFortune(selection, headers ?? undefined, request.signal);
+        const headers = statsHeaders(request, selection.selectedElementIds);
+        const result = await drawFortune(selection, headers, request.signal);
         if (result.grade === 'HIDDEN') return new Response(null, { status: 503 });
         return Response.json({ result }, { headers: { 'Cache-Control': 'no-store' } });
     } catch (error) {

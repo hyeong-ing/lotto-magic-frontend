@@ -36,6 +36,8 @@
     font-size: 1.0625rem;
 }
 
+.book, .contact { font-size: 1.0625rem; }
+
 .book {
     display: inline-flex;
     align-items: center;
@@ -46,7 +48,6 @@
     padding-inline: 12px;
     border-radius: 8px;
     color: #54458d;
-    font-size: 1.0625rem;
     text-decoration: none;
 }
 
@@ -106,8 +107,8 @@
     align-items: stretch;
 }
 .themes {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 4px;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: clamp(2px, 1vw, 4px);
     margin-bottom: 14px;
 }
 
@@ -172,6 +173,39 @@
     line-height: 1.22;
     overflow-wrap: anywhere;
     word-break: keep-all;
+}
+
+.tile span:last-child { text-wrap: balance; }
+
+@media (max-width: 359px) {
+    .picker { padding-inline: 7px; }
+    .elements { column-gap: 3px; }
+    .tile span:last-child { font-size: .875rem; letter-spacing: -.025em; text-wrap: pretty; }
+}
+
+.elements[data-theme='base'] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px 6px;
+}
+
+.elements[data-theme='base'] .tile {
+    flex-direction: row;
+    justify-content: center;
+    gap: 5px;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 5px 11px;
+    border-radius: 16px;
+}
+
+.elements[data-theme='base'] .check:empty { display: none; }
+
+.elements[data-theme='base'] .tile[aria-pressed='true'] .check {
+    top: -4px;
+    left: -2px;
+    border-radius: 50%;
 }
 
 .tile[aria-pressed='true'] {
@@ -317,25 +351,23 @@
 .links {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     flex-wrap: wrap;
     column-gap: 4px;
 }
-.links a, .contact {
+.contact {
     display: inline-flex;
     align-items: center;
     padding-inline: 6px;
     min-height: 44px;
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    color: #514681;
+    text-decoration: none;
 }
-.links a:first-child { color: #514681; }
-.links .contact:only-child { padding-inline: 16px; }
+.links .contact:only-child { margin-inline: auto; padding-inline: 16px; }
 .help { text-align: left; word-break: keep-all; line-height: 1.4; }
 .help h2 { margin: 0 20px 12px 0; font-size: 23px; font-weight: 500; color: #514681; }
 .help p { margin: 10px 0; }
-.contact, .help p, .help a { font-size: 20px; }
+.help p, .help a { font-size: 20px; }
 .help[data-panel="contact"] h2 { font-size: 25px; }
 .help h2:focus { outline: none; }
 .footer dialog > button { border-radius: 0; }
@@ -343,8 +375,8 @@
 .help strong { color: #a32d38; font-weight: 500; }
 .help > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-top: 18px; }
 .help button, .help a { min-height: 44px; padding: 8px; }
-.help button:last-child { padding-inline: 16px; }
-.help a, .help button:last-child {
+.help > div button:last-child { padding-inline: 16px; }
+.help a, .help > div button:last-child {
     display: grid;
     place-items: center;
     min-width: 68px;
@@ -355,8 +387,8 @@
 }
 .help a { margin-top: 18px; }
 @media (hover: hover) and (pointer: fine) {
-    .guide button:hover, .links a:hover, .contact:hover, .help button:first-child:hover { background: #e9e3f3; }
-    .help a:hover, .help button:last-child:hover { background: #473575; }
+    .guide button:hover, .contact:hover, .help button:first-child:hover { background: #e9e3f3; }
+    .help a:hover, .help > div button:last-child:hover { background: #473575; }
 }
 
 @keyframes swap-grid {
@@ -386,4 +418,38 @@
         transition: none !important;
     }
     .home :is(button, a):is(:hover, :active) { transform: none !important; }
+}
+
+.policy {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+    height: min(310px, max(120px, 85dvh - 180px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 4px;
+    font-size: 20px;
+}
+.policy h2 { margin: 0; font-size: 21px; }
+.help .policy a { font-size: clamp(16px, 5.25vw, 20px); }
+.policy table { width: 100%; border-collapse: collapse; }
+.policy th, .policy td {
+    padding: 6px;
+    border-bottom: 1px solid #ded6ea;
+    text-align: left;
+    font-weight: 400;
+}
+.policy thead { background: #eee9f6; color: #514681; }
+.policy tbody th { width: 36%; color: #514681; }
+.policy td:first-child + td { width: 35%; }
+.pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    color: #514681;
+    font-size: 20px;
+}
+.pager button { width: 48px; font-size: 26px; line-height: 1; background: #eee9f6; }
+@media (hover: hover) {
+    .pager button:hover { background: #ded5ee; }
 }

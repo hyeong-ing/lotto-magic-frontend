@@ -6,7 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 import Link from '@/components/common/PageLink';
-import { ThemeIdSchema, type ThemeId } from '@/lib/api/fortuneApi';
+import { BadgeThemeIdSchema, type BadgeThemeId } from '@/lib/api/fortuneApi';
 import { fortuneMessages, legendMessages } from '@/lib/fortuneMessages';
 import { readCollection, resetCollection, subscribeCollection } from '@/lib/fortuneCollection';
 import CollectionDialog from './CollectionDialog';
@@ -39,7 +39,7 @@ function SecretLetter({ title, text }: { title: string; text: string }) {
     );
 }
 
-const themeNames: Record<ThemeId, string> = {
+const themeNames: Record<BadgeThemeId, string> = {
     space: '우주', luck: '행운', animal: '동물', love: '사랑', daily: '일상', nature: '자연',
 };
 const messageGroups = [
@@ -47,11 +47,11 @@ const messageGroups = [
     ['RARE', '희귀', '#528bcb'], ['HEROIC', '영웅', '#a06cd5'], ['SUPREME', '최고 행운', '#df4853'],
 ] as const;
 const messageTotal = Object.values(fortuneMessages).flat().length;
-const badgeTotal = ThemeIdSchema.options.length;
+const badgeTotal = BadgeThemeIdSchema.options.length;
 type Tab = 'messages' | 'badges';
-type Dialog = { type: 'reset' } | { type: 'badge'; theme: ThemeId };
+type Dialog = { type: 'reset' } | { type: 'badge'; theme: BadgeThemeId };
 
-function BadgeImage({ theme }: { theme: ThemeId }) {
+function BadgeImage({ theme }: { theme: BadgeThemeId }) {
     return <Image src={'/fortune/badges/' + theme + '.webp'}
         width={66} height={66} alt="" unoptimized />;
 }
@@ -74,8 +74,8 @@ export default function CollectionPage({ returnHref }: { returnHref: string }) {
         owned: fortuneMessages[grade].filter(message => entries[message.id]),
     }));
     const ownedMessages = groups.reduce((total, group) => total + group.owned.length, 0);
-    const hasBadge = (theme: ThemeId) => Boolean(entries[legendMessages[theme].id]);
-    const badges = [...ThemeIdSchema.options].sort((a, b) => Number(hasBadge(b)) - Number(hasBadge(a)));
+    const hasBadge = (theme: BadgeThemeId) => Boolean(entries[legendMessages[theme].id]);
+    const badges = [...BadgeThemeIdSchema.options].sort((a, b) => Number(hasBadge(b)) - Number(hasBadge(a)));
     const ownedBadges = badges.filter(hasBadge).length;
     const collected = ownedMessages + ownedBadges;
     const hidden = entries['fortune-046']?.hidden;

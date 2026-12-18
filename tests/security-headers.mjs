@@ -58,7 +58,8 @@ try {
             await page.evaluate(() => document.fonts.ready);
         }
         console.log({ report, fonts: fonts.size, violations: violations.slice(0,3) });
-        assert.ok(fonts.size >= 2);
+        assert.equal(fonts.size, 2);
+        for (const url of fonts) assert.equal(new URL(url).origin, origin.origin);
         assert.deepEqual(violations, []);
         if (!report) {
             await page.goto('/');

@@ -2,7 +2,9 @@ import { mutationOptions, queryOptions } from '@tanstack/react-query';
 import { z } from 'zod';
 import { fetchLottoJson, TooManyRequests } from './fetchLottoJson.ts';
 
-export const ThemeIdSchema = z.enum(['space', 'luck', 'animal', 'love', 'daily', 'nature']);
+export const BadgeThemeIdSchema = z.enum(['space', 'luck', 'animal', 'love', 'daily', 'nature']);
+export type BadgeThemeId = z.infer<typeof BadgeThemeIdSchema>;
+export const ThemeIdSchema = z.enum(['base', ...BadgeThemeIdSchema.options]);
 export type ThemeId = z.infer<typeof ThemeIdSchema>;
 
 export const FortuneElementIdSchema = z.templateLiteral([ThemeIdSchema, '-', z.string().regex(/^(0[1-9]|1[0-9]|20)$/)]);
@@ -19,7 +21,7 @@ export const FortuneOptionsSchema = z.object({
     }).refine((theme) =>
         theme.elements.every((element) => element.id.startsWith(theme.id + '-')) &&
         new Set(theme.elements.map((element) => element.id)).size === theme.elements.length
-    )).length(6).refine((themes) => new Set(themes.map((theme) => theme.id)).size === themes.length),
+    )).length(ThemeIdSchema.options.length).refine((themes) => new Set(themes.map((theme) => theme.id)).size === themes.length),
 });
 
 export const FortuneRequestSchema = z.object({
@@ -44,7 +46,7 @@ export const FortuneResultSchema = z.object({
     numbers: z.array(z.number().int().min(1).max(45)).length(6)
         .refine((numbers) => numbers.every((value, index) => index === 0 || numbers[index - 1] < value)),
     messageSeed: z.number().int().min(0).max(2147483647).optional(),
-    badgeId: z.templateLiteral(['legend-', ThemeIdSchema]).optional(),
+    badgeId: z.templateLiteral(['legend-', BadgeThemeIdSchema]).optional(),
 }).refine((result) => {
     const { grade, score, messageSeed, badgeId } = result;
     switch (grade) {
@@ -64,7 +66,7 @@ export const FortuneResultSchema = z.object({
 export type FortuneResult = z.infer<typeof FortuneResultSchema>;
 
 export async function getFortuneOptions(signal?: AbortSignal) {
-    const data = await fetchLottoJson('/api/v2/lotto/options', { signal }, true);
+    const data = await fetchLottoJson('/api/v2/lotto/options', { signal, credentials: 'omit' }, true);
     return FortuneOptionsSchema.parse(data);
 }
 

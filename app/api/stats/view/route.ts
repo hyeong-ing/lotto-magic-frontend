@@ -17,8 +17,7 @@ export async function POST(request: Request) {
     if (typeof body === 'number') return Response.json({ visitorCount: null }, { status: body });
     const options = { headers: { 'Cache-Control': 'no-store' } };
     try {
-        const headers = await statsHeaders(request);
-        if (headers === null) return Response.json({ confirmCookie: true }, options);
+        const headers = statsHeaders(request);
         if (headers) {
             const result = await fetchServiceJson('/api/v2/stats/view', {
                 headers, signal: request.signal,

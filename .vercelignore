@@ -1,0 +1,25 @@
+# Local files and test artifacts. Keep public/fonts/*.ttf.br for CLI source deploys.
+.env*
+.vercel
+.lottomagic-private
+.agents
+.codex
+.aws
+.idea
+tests
+coverage
+*.tsbuildinfo
+*.pem
+*.key
+*.p12
+*.pfx
+*.zip
+*.tgz
+*.sql
+*.ttf
+*.otf
+*.woff
+*.woff2
+*.eot
+hidden-content.json
+v2-rules*.json

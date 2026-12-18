@@ -1,32 +1,41 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { skipToken, useQuery, useQueryClient } from '@tanstack/react-query';
 import { usePathname } from 'next/navigation';
 
 const key = ['today-visitors'];
 
+const visitKey = 'lotto-visit-date';
+
 async function recordView() {
-    const event = crypto.randomUUID();
-    const send = async () => {
-        const response = await fetch('/api/stats/view', {
-            method: 'POST', headers: { 'X-Request-Id': event }, signal: AbortSignal.timeout(8000),
-        });
-        return response.json();
-    };
-    // 여러 탭의 최초 방문 때 서로 다른 쿠키가 발급되지 않도록 한다.
+    // 탭 간 잠금 안에서 날짜를 다시 읽어 동시에 열린 홈의 중복 집계를 줄인다.
     const visit = async () => {
-        const first = await send();
-        return first.confirmCookie ? send() : first;
+        const calendar = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' });
+        let readOnly = true;
+        try {
+            readOnly = localStorage.getItem(visitKey) === calendar.format(new Date());
+        } catch { /* 저장소 차단 시 조회만 한다. */ }
+        const response = await fetch('/api/stats/view', {
+            method: 'POST', credentials: 'omit', signal: AbortSignal.timeout(8000),
+            headers: { 'X-Request-Id': crypto.randomUUID(), ...(readOnly && { 'X-Stats-Read': '1' }) },
+        });
+        const summary = await response.json();
+        if (!readOnly && response.ok && typeof summary.visitorCount === 'number' && summary.date === calendar.format(new Date())) {
+            try {
+                localStorage.setItem(visitKey, summary.date);
+            } catch { /* 용량이 부족해도 집계 결과를 표시한다. */ }
+        }
+        return summary;
     };
-    return navigator.locks ? navigator.locks.request('lotto-visitor', visit) : visit();
+    return navigator.locks ? navigator.locks.request(visitKey, visit) : visit();
 }
 
 export function PageStats() {
     const path = usePathname();
     const client = useQueryClient();
     useEffect(() => {
-        if (!['/', '/collection', '/result'].includes(path)) return;
+        if (path !== '/') return;
         let current = true;
         let expiry: number | undefined;
         function visit() {
@@ -59,8 +68,8 @@ export function PageStats() {
 }
 
 export function TodayVisitors() {
-    const { data } = useQuery<number | null>({ queryKey: key, enabled: false });
-    return <span title="한국 시간 기준, 익명 브라우저별 하루 한 번">
+    const { data } = useQuery<number | null>({ queryKey: key, queryFn: skipToken });
+    return <span title="한국 시간 기준, 브라우저의 일일 방문 추정치">
         오늘의 이용자 {data == null ? <span role="img" aria-label="집계 준비 중">—</span> : data.toLocaleString('ko-KR')}
     </span>;
 }
